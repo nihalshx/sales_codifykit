@@ -1,0 +1,30 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "codifykit-sales-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  // Free plan only: D1 + Cron Triggers. Never add R2.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "codifykit-sales",
+      // Replace with the id printed by `wrangler d1 create codifykit-sales`.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "triggers": {
+    // UTC. 30 13 = 19:00 IST summary, 30 9 = 15:00 IST nudges, 35 18 = 00:05 IST day close.
+    "crons": ["*/15 * * * *", "30 13 * * *", "30 9 * * *", "35 18 * * *"],
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "GITHUB_REPO": "nihalshx/sales_codifykit",
+    "VAPID_SUBJECT": "mailto:admin@codifykit.example",
+    "VAPID_PUBLIC_KEY": "",
+    "SUMMARY_FROM_EMAIL": "Codifykit Sales <onboarding@resend.dev>",
+  },
+  // Secrets (wrangler secret put …): TURNSTILE_SECRET, DATA_KEY, VAPID_PRIVATE_KEY,
+  // optional: RESEND_API_KEY, EXPO_ACCESS_TOKEN
+}

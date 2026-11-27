@@ -1,0 +1,26 @@
+{
+  "name": "@ck/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "seed:admin": "node scripts/seed-admin.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@ck/shared": "workspace:*",
+    "hono": "^4.13.23",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.0",
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.124.0"
+  }
+}
