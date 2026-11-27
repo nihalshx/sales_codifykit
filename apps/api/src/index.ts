@@ -15,6 +15,7 @@ import calls from './routes/calls';
 import followups from './routes/followups';
 import stats from './routes/stats';
 import appRoutes from './routes/app';
+import targets from './routes/targets';
 import { runCron } from './cron';
 
 const app = new Hono<AppEnv>().basePath('/api');
@@ -46,6 +47,7 @@ app.route('/calls', calls);
 app.route('/follow-ups', followups);
 app.route('/stats', stats);
 app.route('/app', appRoutes);
+app.route('/targets', targets);
 
 export { app };
 

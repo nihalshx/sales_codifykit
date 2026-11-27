@@ -10,7 +10,8 @@
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
     "seed:admin": "node scripts/seed-admin.mjs",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "gen:vapid": "node scripts/gen-vapid.mjs"
   },
   "dependencies": {
     "@ck/shared": "workspace:*",
