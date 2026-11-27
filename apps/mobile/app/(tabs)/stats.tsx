@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Linking, Platform, View } from 'react-native';
 import { router } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
-import { color, fmtTalk, fmtWeekday, istDateTimeToUtc } from '@ck/shared';
+import { color, fmtTalk, fmtWeekday, istDateTimeToUtc } from '@ck/shared/app';
 import { useAuth, useMe } from '../../src/auth';
 import { useStats } from '../../src/data';
 import { APP_VERSION, GITHUB_REPO } from '../../src/config';

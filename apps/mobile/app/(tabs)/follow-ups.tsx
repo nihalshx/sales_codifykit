@@ -11,7 +11,7 @@ import {
   istDay,
   FOLLOW_UP_LABEL,
   type FollowUpItem,
-} from '@ck/shared';
+} from '@ck/shared/app';
 import { useFollowUps } from '../../src/data';
 import { useCall } from '../../src/useCall';
 import { Screen } from '../../src/ui/Screen';

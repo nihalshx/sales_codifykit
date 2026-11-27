@@ -1,6 +1,6 @@
 import { Redirect } from 'expo-router';
 import { View } from 'react-native';
-import { color } from '@ck/shared';
+import { color } from '@ck/shared/app';
 import { useAuth, useMe } from '../src/auth';
 import { Loading } from '../src/ui/kit';
 

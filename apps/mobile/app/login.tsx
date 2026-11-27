@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { color } from '@ck/shared';
+import { color } from '@ck/shared/app';
 import { useAuth } from '../src/auth';
 import { errorMessage } from '../src/api';
 import { T } from '../src/ui/T';

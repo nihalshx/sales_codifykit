@@ -1,7 +1,7 @@
 // iPhone web app (iOS 16.4+, added to the Home Screen): Web Push from the server.
 // Reminders are sent by the server's 15-minute job, so they can be up to 15 min late.
 import { router } from 'expo-router';
-import type { FollowUpItem, MeResponse } from '@ck/shared';
+import type { FollowUpItem, MeResponse } from '@ck/shared/app';
 import { get, post } from './api';
 
 function b64ToBytes(s: string): Uint8Array {

@@ -11,7 +11,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
-import { initials, scoreStyle, STATUS_LABEL, STATUS_STYLE, type LeadStatus } from '@ck/shared';
+import { initials, scoreStyle, STATUS_LABEL, STATUS_STYLE, type LeadStatus } from '@ck/shared/app';
 import { color, fontFamily, shadowPrimary } from './theme';
 import { T } from './T';
 import { IconEye } from './icons';

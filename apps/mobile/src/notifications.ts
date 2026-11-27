@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
-import { fmtTime, type FollowUpItem } from '@ck/shared';
+import { fmtTime, type FollowUpItem } from '@ck/shared/app';
 import { post } from './api';
 import { EAS_PROJECT_ID } from './config';
 

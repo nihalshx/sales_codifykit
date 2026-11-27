@@ -16,7 +16,7 @@ import {
   PIPELINE_STEPS,
   STATUS_LABEL,
   STATUS_STYLE,
-} from '@ck/shared';
+} from '@ck/shared/app';
 import { post, errorMessage } from '../../src/api';
 import { useMe } from '../../src/auth';
 import { useLead } from '../../src/data';

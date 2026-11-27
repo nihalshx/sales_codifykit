@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 import { router } from 'expo-router';
-import { color } from '@ck/shared';
+import { color } from '@ck/shared/app';
 import { Screen } from '../src/ui/Screen';
 import { T } from '../src/ui/T';
 import { Btn, Card } from '../src/ui/kit';

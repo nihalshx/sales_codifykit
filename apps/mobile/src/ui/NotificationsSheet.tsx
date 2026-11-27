@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
-import { color, fmtRelativeDay, fmtTime } from '@ck/shared';
+import { color, fmtRelativeDay, fmtTime } from '@ck/shared/app';
 import { post } from '../api';
 import { useNotifications } from '../data';
 import { Sheet } from './Sheet';

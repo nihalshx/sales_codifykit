@@ -12,7 +12,7 @@ import {
   type SkPath,
 } from '@shopify/react-native-skia';
 import { useDerivedValue, useFrameCallback, useReducedMotion, useSharedValue } from 'react-native-reanimated';
-import { LOGO_MARK } from '@ck/shared';
+import { LOGO_MARK } from '@ck/shared/app';
 import { gridFrame, SEG, type GridGeo } from './gridMath';
 
 /** Android: the login "×" grid drawn with Skia on the UI thread. */

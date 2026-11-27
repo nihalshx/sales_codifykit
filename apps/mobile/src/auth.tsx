@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { QueryClient, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { LoginResponse, MeResponse } from '@ck/shared';
+import type { LoginResponse, MeResponse } from '@ck/shared/app';
 import { get, HttpError, loadToken, post, setToken, setUnauthorizedHandler } from './api';
 import { deviceId, deviceLabel, platform } from './device';
 import { store } from './storage';

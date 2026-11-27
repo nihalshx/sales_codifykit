@@ -87,6 +87,14 @@ export function validateOutcome(input: OutcomeInput, now: Date = new Date()): Ru
   return { ok: true };
 }
 
+/** Password policy, shared by the zod schema and screens that don't load zod. Returns a problem or null. */
+export function passwordProblem(p: string): string | null {
+  if (p.length < 10) return 'Use at least 10 characters';
+  if (p.length > 128) return 'Use at most 128 characters';
+  if (!/[a-zA-Z]/.test(p) || !/\d/.test(p)) return 'Use letters and at least one number';
+  return null;
+}
+
 /** iPhone web app: estimated talk time from when the dialler opened to when the app came back. */
 export function estimatePwaDuration(tappedAtMs: number, returnedAtMs: number): number {
   const raw = Math.round((returnedAtMs - tappedAtMs) / 1000) - RULES.pwaRingAllowanceSec;

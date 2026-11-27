@@ -11,7 +11,7 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { color, LOGO_MARK } from '@ck/shared';
+import { color, LOGO_MARK } from '@ck/shared/app';
 import { T } from './T';
 import { Wordmark } from './Logo';
 

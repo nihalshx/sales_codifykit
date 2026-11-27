@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { router } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
-import { color, passwordSchema } from '@ck/shared';
+import { color, passwordProblem } from '@ck/shared/app';
 import { post, errorMessage, HttpError } from '../src/api';
 import { Screen } from '../src/ui/Screen';
 import { T } from '../src/ui/T';
@@ -18,9 +18,8 @@ export default function ChangePassword() {
 
   async function save() {
     setErr(null);
-    const check = passwordSchema.safeParse(next);
-    if (!check.success)
-      return setErr({ field: 'newPassword', msg: check.error.issues[0]?.message ?? 'Too weak' });
+    const problem = passwordProblem(next);
+    if (problem) return setErr({ field: 'newPassword', msg: problem });
     if (next !== again) return setErr({ field: 'again', msg: 'The two passwords don’t match.' });
     setBusy(true);
     try {

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { addDays, fmtWeekday, istDateTimeToUtc, istDay, istNow } from '@ck/shared';
+import { addDays, fmtWeekday, istDateTimeToUtc, istDay, istNow } from '@ck/shared/app';
 import { color } from './theme';
 import { T } from './T';
 import { PrimaryButton } from './kit';

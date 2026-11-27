@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Platform, Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
-import { color } from '@ck/shared';
+import { color } from '@ck/shared/app';
 import { post, errorMessage } from '../src/api';
 import { useAuth } from '../src/auth';
 import { requestCallPermissions } from '../src/calllog';

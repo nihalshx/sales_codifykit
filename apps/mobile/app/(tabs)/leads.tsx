@@ -3,7 +3,7 @@ import { ActivityIndicator, FlatList, Linking, Pressable, ScrollView, TextInput,
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useQueryClient } from '@tanstack/react-query';
-import { color, fmtShortDate, initials, type LeadListItem } from '@ck/shared';
+import { color, fmtShortDate, initials, type LeadListItem } from '@ck/shared/app';
 import { useLeadCounts, useMyLeads } from '../../src/data';
 import { useCall } from '../../src/useCall';
 import { T } from '../../src/ui/T';

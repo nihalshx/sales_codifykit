@@ -6,7 +6,7 @@ import type {
   LeadDetail,
   LeadListResponse,
   NotificationItem,
-} from '@ck/shared';
+} from '@ck/shared/app';
 import { get } from './api';
 
 const qs = (p: Record<string, string | number | undefined>) => {

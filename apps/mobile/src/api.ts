@@ -1,4 +1,4 @@
-import type { ApiErrorBody } from '@ck/shared';
+import type { ApiErrorBody } from '@ck/shared/app';
 import { API_BASE } from './config';
 import { secret, store } from './storage';
 

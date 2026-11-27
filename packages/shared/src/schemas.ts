@@ -1,6 +1,7 @@
 // Request schemas shared by the API (to validate) and the apps (to type requests).
 import { z } from 'zod';
 import { FOLLOW_UP_KINDS, LEAD_STATUSES, NOT_INTERESTED_REASONS, OUTCOMES } from './status';
+import { passwordProblem } from './rules';
 
 const trimmed = (min: number, max: number) => z.string().trim().min(min).max(max);
 const isoDate = z.string().refine((s) => !Number.isNaN(Date.parse(s)), 'Invalid date');
@@ -14,11 +15,10 @@ export const usernameSchema = z
   .toLowerCase()
   .regex(/^[a-z0-9][a-z0-9._-]{2,31}$/, 'Use 3–32 letters, numbers, dots, dashes or underscores');
 
-export const passwordSchema = z
-  .string()
-  .min(10, 'Use at least 10 characters')
-  .max(128)
-  .refine((p) => /[a-zA-Z]/.test(p) && /\d/.test(p), 'Use letters and at least one number');
+export const passwordSchema = z.string().superRefine((p, ctx) => {
+  const problem = passwordProblem(p);
+  if (problem) ctx.addIssue({ code: 'custom', message: problem });
+});
 
 export const platformSchema = z.enum(['web', 'android', 'ios_pwa']);
 export const roleSchema = z.enum(['admin', 'head', 'exec']);

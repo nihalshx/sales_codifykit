@@ -1,5 +1,5 @@
 import { Platform, type TextStyle, type ViewStyle } from 'react-native';
-import { color } from '@ck/shared';
+import { color } from '@ck/shared/app';
 
 export { color };
 

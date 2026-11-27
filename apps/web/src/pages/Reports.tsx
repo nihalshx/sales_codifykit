@@ -344,13 +344,11 @@ export default function Reports() {
                   <PairBars
                     height={150}
                     barMax={36}
-                    data={d.byDay
-                      .slice(-10)
-                      .map((x) => ({
-                        label: fmtWeekday(istDateTimeToUtc(x.day, '12:00')),
-                        a: x.connected,
-                        b: x.calls - x.connected,
-                      }))}
+                    data={d.byDay.slice(-10).map((x) => ({
+                      label: fmtWeekday(istDateTimeToUtc(x.day, '12:00')),
+                      a: x.connected,
+                      b: x.calls - x.connected,
+                    }))}
                   />
                 ) : (
                   <span className="hint">No calls yet.</span>

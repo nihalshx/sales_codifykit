@@ -1,6 +1,6 @@
 import { Pressable } from 'react-native';
 import { router } from 'expo-router';
-import { color } from '@ck/shared';
+import { color } from '@ck/shared/app';
 import { T } from './T';
 import { isStandalone } from '../notifications';
 

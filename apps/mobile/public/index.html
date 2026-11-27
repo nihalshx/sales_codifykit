@@ -27,6 +27,161 @@
         height: 100%;
         flex: 1;
       }
+
+      /* NAppSplash — played once on the web (the design's own keyframes, 3.4 s) */
+      .ck-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 34px;
+        overflow: hidden;
+        font-family: Outfit_400Regular, system-ui, sans-serif;
+      }
+      .ck-splash.T,
+      .ck-splash .T {
+        animation-duration: 3.4s;
+        animation-iteration-count: 1;
+        animation-fill-mode: both;
+      }
+      .ck-splash.bg {
+        animation-name: ckbg;
+        animation-timing-function: steps(1, end);
+      }
+      @keyframes ckbg {
+        0% {
+          background: #fff;
+        }
+        14% {
+          background: #dcddfb;
+        }
+        22% {
+          background: #2e3cff;
+        }
+        44% {
+          background: #6670ff;
+        }
+        54% {
+          background: #dcddfb;
+        }
+        58%,
+        100% {
+          background: #fff;
+        }
+      }
+      .ck-splash .stage {
+        perspective: 900px;
+        width: 150px;
+        height: 150px;
+      }
+      .ck-splash .obj {
+        position: relative;
+        width: 150px;
+        height: 150px;
+        transform-style: preserve-3d;
+        animation-name: ckspin;
+        animation-timing-function: cubic-bezier(0.55, 0, 0.25, 1);
+      }
+      @keyframes ckspin {
+        0%,
+        10% {
+          transform: scale(1) rotateX(0) rotateY(0) rotateZ(0);
+        }
+        20% {
+          transform: scale(1.35) rotateX(58deg) rotateY(-12deg) rotateZ(-28deg);
+        }
+        34% {
+          transform: scale(3.1) rotateX(40deg) rotateY(-62deg) rotateZ(-18deg);
+        }
+        44% {
+          transform: scale(2.4) rotateX(-20deg) rotateY(-130deg) rotateZ(10deg);
+        }
+        52% {
+          transform: scale(1.5) rotateX(-55deg) rotateY(-200deg) rotateZ(24deg);
+        }
+        60% {
+          transform: scale(1.05) rotateX(-8deg) rotateY(-350deg) rotateZ(2deg);
+        }
+        64% {
+          transform: scale(0.97) rotateX(4deg) rotateY(-362deg) rotateZ(-1deg);
+        }
+        68%,
+        100% {
+          transform: scale(1) rotateX(0) rotateY(-360deg) rotateZ(0);
+        }
+      }
+      .ck-splash .L {
+        position: absolute;
+        inset: 0;
+        width: 150px;
+        height: 150px;
+      }
+      .ck-splash .word {
+        width: 196px;
+        animation-name: ckword;
+        animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      @keyframes ckword {
+        0%,
+        64% {
+          opacity: 0;
+          transform: translateY(16px);
+          clip-path: inset(0 100% 0 0);
+        }
+        76%,
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+          clip-path: inset(0 0 0 0);
+        }
+      }
+      .ck-splash .tag {
+        font-size: 15px;
+        color: #4a4f6e;
+        letter-spacing: 0.02em;
+        animation-name: cktag;
+        animation-timing-function: ease-out;
+      }
+      @keyframes cktag {
+        0%,
+        72% {
+          opacity: 0;
+        }
+        84%,
+        100% {
+          opacity: 1;
+        }
+      }
+      .ck-splash .flash {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        pointer-events: none;
+        animation-name: ckflash;
+        animation-timing-function: ease-out;
+      }
+      @keyframes ckflash {
+        0%,
+        21.9% {
+          opacity: 0;
+        }
+        22% {
+          opacity: 0.5;
+        }
+        26%,
+        100% {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ck-splash {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>

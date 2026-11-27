@@ -20,7 +20,7 @@ import {
   type CallCompleteResponse,
   type NotInterestedReason,
   type Outcome,
-} from '@ck/shared';
+} from '@ck/shared/app';
 import { enqueue, errorMessage, HttpError, post } from '../../src/api';
 import { useMe } from '../../src/auth';
 import { clearActiveCall, getActiveCall, watchReturn, type ActiveCall } from '../../src/callflow';

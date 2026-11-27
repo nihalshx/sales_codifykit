@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { LOGO_MARK } from '@ck/shared';
+import { LOGO_MARK } from '@ck/shared/app';
 import { gridFrame, SEG, type GridGeo } from './gridMath';
 
 /** Web (iPhone app): the same grid drawn on a 2D canvas, masked behind the headline. */

@@ -1,5 +1,5 @@
 import { Linking } from 'react-native';
-import type { CallStartResponse } from '@ck/shared';
+import type { CallStartResponse } from '@ck/shared/app';
 import { post } from './api';
 import { store } from './storage';
 

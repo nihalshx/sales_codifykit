@@ -11,7 +11,7 @@ import {
   greeting,
   TARGET_STATUS_LABEL,
   type FollowUpItem,
-} from '@ck/shared';
+} from '@ck/shared/app';
 import { useMe } from '../../src/auth';
 import { useFollowUps, useNextLead } from '../../src/data';
 import { Screen } from '../../src/ui/Screen';
@@ -20,6 +20,7 @@ import { T } from '../../src/ui/T';
 import { Avatar, CircleBtn, Empty, Loading, PrimaryButton } from '../../src/ui/kit';
 import { IconArrow, IconBell } from '../../src/ui/icons';
 import { NotificationsSheet } from '../../src/ui/NotificationsSheet';
+import { PushPrompt } from '../../src/ui/PushPrompt';
 
 const STATUS_FG: Record<string, string> = {
   on_track: color.mintInk,
@@ -147,6 +148,8 @@ export default function Today() {
           )}
         </View>
       </View>
+
+      <PushPrompt />
 
       {me.data?.pendingCall && (
         <Pressable

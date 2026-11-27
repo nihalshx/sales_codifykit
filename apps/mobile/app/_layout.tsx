@@ -14,7 +14,7 @@ import {
   Outfit_600SemiBold,
   Outfit_700Bold,
 } from '@expo-google-fonts/outfit';
-import { color } from '@ck/shared';
+import { color } from '@ck/shared/app';
 import { AuthProvider, queryClient, useAuth } from '../src/auth';
 import { flushQueue } from '../src/api';
 import { registerBackgroundSync } from '../src/background';
