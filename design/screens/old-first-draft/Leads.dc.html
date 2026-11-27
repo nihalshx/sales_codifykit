@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upload and assign leads</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F1}
+a{color:#0B0B0C;text-decoration:none}a:hover{color:#444}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;color:#B8B8B3;font-size:14px;font-weight:500}
+.nav a:hover{background:#1C1C1E;color:#fff}
+th{font-size:12px;font-weight:600;color:#5E5E59;text-align:left;padding:10px 14px;border-bottom:1px solid #E7E7E3;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid #EFEFEB;font-size:14px;vertical-align:top}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: #0B0B0C">
+  <aside style="flex: 1 1 240px; max-width: 260px; background: #0B0B0C; padding: 28px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+    <img src="../../assets/codifykit-logo-white.svg" alt="Codifykit" style="width: 150px; height: auto; margin-left: 8px">
+    <nav class="nav" aria-label="Main" style="display: flex; flex-direction: column; gap: 4px">
+      <a href="Main.dc.html">Dashboard</a>
+      <a href="#" style="background: #FFFFFF; color: #0B0B0C">Leads &amp; upload</a>
+      <a href="Team.dc.html">Team</a>
+      <a href="Targets.dc.html">Targets</a>
+      <a href="Reports.dc.html">Reports</a>
+    </nav>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+    <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; color: #5E5E59">Leads › Upload</span>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -0.02em">Upload &amp; assign leads</h1>
+      </div>
+      <span style="font-size: 13px; color: #5E5E59">Accepts your lead-export CSV or Excel · read in the browser</span>
+    </header>
+
+    <section style="display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; background: #FFFFFF; border: 1px solid #E7E7E3; border-radius: 16px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+        <div style="width: 44px; height: 44px; border-radius: 12px; background: #0B0B0C; display: flex; align-items: center; justify-content: center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        </div>
+        <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 600">export-sample.csv · 14 leads</span>
+          <span style="font-size: 13px; color: #0E5A32; font-weight: 600">Codifykit export format detected · all 17 columns matched</span>
+        </div>
+        <button type="button" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D6D6D1; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600">Replace file</button>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{cols}}" as="c" hint-placeholder-count="17">
+          <span style="font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; background: #F4F4F1; color: #3A3A37">{{c}}</span>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; color: #5E5E59">Also read when the file has them: <b style="color: #0B0B0C">Instagram · Facebook · WhatsApp number · Google Maps link · Niche</b>. Missing ones stay blank and can be added later on the lead.</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; border-top: 1px solid #EFEFEB">
+        <sc-for list="{{summary}}" as="s" hint-placeholder-count="6">
+          <span style="margin-top: 10px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</span>
+        </sc-for>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <section aria-label="Preview" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E7E7E3; border-radius: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; flex-wrap: wrap; gap: 8px">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 600">Preview · sorted by score</h2>
+          <span style="font-size: 12px; color: #5E5E59">Problems, pitch &amp; opening line go to the app as a call script</span>
+        </div>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; min-width: 760px">
+            <thead><tr><th>Score</th><th>Business</th><th>Phone</th><th>Top problems</th><th>Status</th><th>Follow-up</th></tr></thead>
+            <tbody>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+                <tr>
+                  <td><span style="display: inline-flex; width: 40px; height: 28px; align-items: center; justify-content: center; border-radius: 8px; font-weight: 700; font-size: 13px; background: {{r.scoreBg}}; color: {{r.scoreFg}}">{{r.score}}</span></td>
+                  <td><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{r.name}}</span><span style="font-size: 12px; color: #5E5E59">{{r.cat}} · {{r.area}}</span></div></td>
+                  <td style="white-space: nowrap"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-variant-numeric: tabular-nums">{{r.phone}}</span><span style="font-size: 12px; color: #5E5E59">{{r.ptype}}</span></div></td>
+                  <td style="font-size: 13px; color: #3A3A37; max-width: 260px">{{r.problems}}</td>
+                  <td><span style="display: inline-block; white-space: nowrap; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{r.stBg}}; color: {{r.stFg}}">{{r.status}}</span></td>
+                  <td style="white-space: nowrap; color: #3A3A37">{{r.fu}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-label="Assign" style="flex: 1 1 320px; background: #FFFFFF; border: 1px solid #E7E7E3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600">Assign 10 open leads</h2>
+        <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+          <legend style="font-size: 13px; color: #5E5E59; margin-bottom: 8px">How to assign</legend>
+          <label style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 10px; border: 1.5px solid #0B0B0C; font-size: 14px; font-weight: 600"><input type="radio" name="m" checked> Split evenly, highest score first</label>
+          <label style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 10px; border: 1px solid #E7E7E3; font-size: 14px"><input type="radio" name="m"> Pick executives by hand</label>
+          <label style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 10px; border: 1px solid #E7E7E3; font-size: 14px"><input type="radio" name="m"> By area or category</label>
+        </fieldset>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #5E5E59">Executives</span>
+          <sc-for list="{{execs}}" as="e" hint-placeholder-count="3">
+            <label style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding: 6px 0">
+              <span style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked> {{e.name}}</span>
+              <span style="color: #5E5E59; font-size: 13px">+{{e.n}} leads</span>
+            </label>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: #F4F4F1">
+          <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4"><input type="checkbox" checked> Keep statuses, follow-up dates &amp; attempts from the file</label>
+          <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4"><input type="checkbox" checked> Skip Won &amp; Not interested (4 leads)</label>
+          <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4"><input type="checkbox" checked> Swap “Rahul” in opening line &amp; WhatsApp text for each executive's name</label>
+          <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4"><input type="checkbox" checked> Send push notification now</label>
+        </div>
+        <button type="button" style="height: 48px; border: 0; border-radius: 12px; background: #0B0B0C; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600">Assign &amp; notify</button>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = {
+      'New': ['#EFEFEB', '#3A3A37'], 'Call back': ['#FDEBD3', '#7A4300'], 'No answer': ['#FDEBD3', '#7A4300'],
+      'Interested': ['#DCEBFD', '#123F7A'], 'Meeting set': ['#DCEBFD', '#123F7A'],
+      'Won': ['#DCF3E5', '#0E5A32'], 'Not interested': ['#FBE0DE', '#8A1C14'],
+    };
+    const sc = (n) => n >= 70 ? ['#0B0B0C', '#FFFFFF'] : n >= 40 ? ['#3A3A37', '#FFFFFF'] : ['#EFEFEB', '#3A3A37'];
+    const raw = [
+      [78, 'Pearl Dental Care', 'Dentist', 'Kakkanad', '+91 90000 00002', 'Mobile', 'Outdated website, weak Instagram, no HTTPS', 'Call back', '22 Nov'],
+      [51, 'Crown & Care Dental', 'Dental clinic', 'Thrikkakara', '+91 90000 00012', 'Mobile', 'No Instagram, not mobile-friendly, 3.8 rating', 'New', '—'],
+      [50, 'Pristine Dental Studio', 'Cosmetic dentist', 'Infopark', '+91 90000 00014', 'Mobile', 'No website, recently opened', 'New', '—'],
+      [47, 'Bright Smile Dental Studio', 'Dental clinic', 'Kakkanad', '+91 90000 00001', 'Mobile', 'No website, no Instagram', 'New', '—'],
+      [47, 'Kochi Dental Hub', 'Dental clinic', 'Edachira', '+91 90000 00006', 'Mobile', 'No website, no Instagram', 'No answer', '23 Nov'],
+      [35, 'Infopark Dental Clinic', 'Dental clinic', 'Infopark', '+91 90000 00003', 'Mobile', 'No website', 'Interested', '23 Nov'],
+      [22, 'Metro Dental Clinic', 'Dentist', 'Palarivattom', '+91 484 000 0010', 'Landline · no WhatsApp', 'No Instagram, only 19 reviews', 'Not interested', '—'],
+      [0, 'Smile Line Orthodontics', 'Orthodontist', 'Kakkanad', '+91 90000 00005', 'Mobile', 'Online presence already good', 'Meeting set', '24 Nov'],
+    ];
+    const rows = raw.map((r) => ({
+      score: r[0], scoreBg: sc(r[0])[0], scoreFg: sc(r[0])[1], name: r[1], cat: r[2], area: r[3], phone: r[4], ptype: r[5],
+      problems: r[6], status: r[7], stBg: st[r[7]][0], stFg: st[r[7]][1], fu: r[8],
+    }));
+    const chip = (label, k) => ({ label, bg: st[k][0], fg: st[k][1] });
+    return {
+      cols: ['Score', 'Business', 'Category', 'Area', 'Phone', 'Phone type', 'Call', 'WhatsApp', 'Problems', 'Services to pitch', 'Opening line', 'Status', 'Follow-up date', 'Attempts', 'Notes', 'Email', 'Website'],
+      summary: [
+        chip('6 new', 'New'), chip('2 call back / no answer', 'Call back'), chip('2 interested / meeting', 'Interested'),
+        chip('3 won', 'Won'), chip('1 not interested', 'Not interested'), { label: '2 landlines · WhatsApp off', bg: '#F4F4F1', fg: '#3A3A37' },
+      ],
+      rows,
+      execs: [{ name: 'Priya S.', n: 4 }, { name: 'Rahul K.', n: 3 }, { name: 'Vikram J.', n: 3 }],
+    };
+  }
+}
+</script>
+</body>
+</html>

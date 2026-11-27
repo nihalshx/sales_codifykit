@@ -1,0 +1,32 @@
+{
+  "name": "codifykit-sales",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter \"./apps/*\" dev",
+    "build": "pnpm -r --if-present build",
+    "test": "pnpm -r --if-present test",
+    "lint": "eslint . --max-warnings=0 && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "db:migrate:local": "pnpm --filter @ck/api db:migrate:local",
+    "db:migrate:remote": "pnpm --filter @ck/api db:migrate:remote",
+    "seed:admin": "pnpm --filter @ck/api seed:admin",
+    "deploy:api": "pnpm --filter @ck/api deploy",
+    "deploy:web": "pnpm --filter @ck/web deploy",
+    "build:apk": "pnpm --filter @ck/mobile build:apk"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "type": "module"
+}

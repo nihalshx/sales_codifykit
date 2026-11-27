@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My leads</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B0B0C;text-decoration:none}a:hover{color:#444}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F4F1; color: #0B0B0C; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="flex: none; padding: 20px 18px 10px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">My leads</h1>
+      <span style="font-size: 13px; color: #5E5E59">Sorted by score</span>
+    </div>
+    <label style="display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid #E7E7E3; background: #FFFFFF">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5E59" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" placeholder="Search business, area or category" aria-label="Search leads" style="border: 0; outline: 0; font: inherit; font-size: 15px; flex: 1; background: transparent">
+    </label>
+    <div role="tablist" aria-label="Filter" style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+        <button type="button" role="tab" aria-selected="{{f.sel}}" onClick="{{f.pick}}" style="flex: none; height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: {{f.bg}}; color: {{f.fg}}; border: 1px solid #0B0B0C">{{f.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 18px 12px; display: flex; flex-direction: column; gap: 8px">
+    <sc-for list="{{leads}}" as="l" hint-placeholder-count="6">
+      <a href="AppLead.dc.html" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E7E7E3; border-radius: 14px; padding: 12px 14px">
+        <span style="flex: none; width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; background: {{l.sBg}}; color: {{l.sFg}}">{{l.score}}</span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.name}}</span>
+          <span style="font-size: 12px; color: #5E5E59">{{l.meta}}</span>
+        </div>
+        <span style="flex: none; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: {{l.stBg}}; color: {{l.stFg}}">{{l.status}}</span>
+      </a>
+    </sc-for>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <span style="text-align: center; font-size: 14px; color: #5E5E59; padding: 40px 0">No leads with this status.</span>
+    </sc-if>
+  </div>
+
+  <nav aria-label="Tabs" style="flex: none; height: 76px; background: #FFFFFF; border-top: 1px solid #E7E7E3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="AppToday.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5E5E59"><span aria-hidden="true" style="width: 22px; height: 4px"></span>Today</a>
+    <a href="#" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; color: #0B0B0C"><span aria-hidden="true" style="width: 22px; height: 4px; border-radius: 2px; background: #0B0B0C"></span>Leads</a>
+    <a href="AppFollowups.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5E5E59"><span aria-hidden="true" style="width: 22px; height: 4px"></span>Follow-ups</a>
+    <a href="AppStats.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5E5E59"><span aria-hidden="true" style="width: 22px; height: 4px"></span>My stats</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { f: 'All' }; }
+  renderVals() {
+    const st = {
+      'New': ['#EFEFEB', '#3A3A37'], 'Call back': ['#FDEBD3', '#7A4300'], 'No answer': ['#FDEBD3', '#7A4300'],
+      'Interested': ['#DCEBFD', '#123F7A'], 'Meeting set': ['#DCEBFD', '#123F7A'],
+    };
+    const sc = (n) => n >= 70 ? ['#0B0B0C', '#FFFFFF'] : n >= 40 ? ['#3A3A37', '#FFFFFF'] : ['#E7E7E3', '#0B0B0C'];
+    const all = [
+      [78, 'Pearl Dental Care', 'Dentist · Kakkanad', 'Call back'],
+      [51, 'Crown & Care Dental', 'Dental clinic · Thrikkakara', 'New'],
+      [50, 'Pristine Dental Studio', 'Cosmetic dentist · Infopark', 'New'],
+      [47, 'Bright Smile Dental Studio', 'Dental clinic · Kakkanad', 'New'],
+      [47, 'Happy Teeth Kids Dental', 'Paediatric dentist · Kakkanad', 'New'],
+      [47, 'Kochi Dental Hub', 'Dental clinic · Edachira', 'No answer'],
+      [41, 'Green Valley Dental', 'Dentist · Chittethukara', 'New'],
+      [35, 'Infopark Dental Clinic', 'Dental clinic · Infopark', 'Interested'],
+      [35, 'Lotus Dental & Implant Centre', 'Dental clinic · Vazhakkala', 'New'],
+      [0, 'Smile Line Orthodontics', 'Orthodontist · Kakkanad', 'Meeting set'],
+    ];
+    const groups = { All: null, New: ['New'], 'Call back': ['Call back', 'No answer'], Interested: ['Interested', 'Meeting set'] };
+    const f = this.state.f;
+    const leads = all.filter((l) => !groups[f] || groups[f].includes(l[3])).map((l) => ({
+      score: l[0], sBg: sc(l[0])[0], sFg: sc(l[0])[1], name: l[1], meta: l[2], status: l[3], stBg: st[l[3]][0], stFg: st[l[3]][1],
+    }));
+    return {
+      filters: Object.keys(groups).map((k) => ({
+        label: k + ' · ' + all.filter((l) => !groups[k] || groups[k].includes(l[3])).length,
+        sel: f === k ? 'true' : 'false', bg: f === k ? '#0B0B0C' : '#FFFFFF', fg: f === k ? '#FFFFFF' : '#0B0B0C',
+        pick: () => this.setState({ f: k }),
+      })),
+      leads, empty: leads.length === 0,
+    };
+  }
+}
+</script>
+</body>
+</html>

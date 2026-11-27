@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App login</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E0E10;text-decoration:none}a:hover{color:#2E3CFF}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: Outfit, system-ui, sans-serif; color: #0E0E10; display: flex; flex-direction: column; background: radial-gradient(90% 50% at 0% 0%, #4A57FF 0%, rgba(74,87,255,0) 70%), radial-gradient(80% 50% at 100% 40%, #0F1660 0%, rgba(15,22,96,0) 75%), #2430D9">
+  <div style="position: relative; overflow: hidden; padding: 22px 24px 30px; display: flex; flex-direction: column; gap: 18px; color: #FFFFFF">
+    <canvas ref="{{setCv}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: linear-gradient(200deg, #000 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.15) 75%); mask-image: linear-gradient(200deg, #000 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.15) 75%)"></canvas>
+    <div style="position: relative; display: flex; justify-content: space-between; align-items: center">
+      <img src="../assets/codifykit-logo-white.svg" alt="Codifykit" style="width: 128px; height: auto">
+      <span style="font-size: 12px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: rgba(14,14,16,.28); color: #FFFFFF">Sales app</span>
+    </div>
+    <div style="position: relative; display: flex; flex-direction: column; gap: 8px; padding-top: 34px">
+      <h1 style="margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; text-shadow: 0 2px 20px rgba(14,14,26,.25)">Ready to make<br>today count?</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #FFFFFF; opacity: .92">Sign in with the username and password your head gave you.</p>
+    </div>
+  </div>
+
+  <form style="flex: 1; background: #F4F4F2; border-radius: 32px 32px 0 0; padding: 28px 22px 30px; display: flex; flex-direction: column; gap: 16px">
+    <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Username
+      <span style="display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 18px; border-radius: 999px; background: #FFFFFF">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A6A72" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <input type="text" value="priya.s" style="flex: 1; border: 0; outline: 0; font: inherit; font-size: 16px; background: transparent">
+      </span>
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Password
+      <span style="display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 8px 0 18px; border-radius: 999px; background: #FFFFFF">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A6A72" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <input type="{{pwType}}" value="codifykit24" style="flex: 1; border: 0; outline: 0; font: inherit; font-size: 16px; letter-spacing: .08em; background: transparent">
+        <button type="button" onClick="{{toggle}}" aria-label="{{eyeLabel}}" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6A6A72" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </span>
+    </label>
+    <a href="NAppToday.dc.html" style="margin-top: 6px; display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 999px; background: linear-gradient(180deg, #4A57FF 0%, #2E3CFF 100%); color: #FFFFFF; font-size: 17px; font-weight: 500; box-shadow: 0 10px 24px rgba(46,60,255,.32)">Sign in</a>
+    <div style="display: flex; align-items: center; gap: 12px; color: #6A6A72; font-size: 13px"><span style="flex: 1; height: 1px; background: #E2E2DE"></span>no sign-up needed<span style="flex: 1; height: 1px; background: #E2E2DE"></span></div>
+    <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 20px; background: #FFFFFF">
+      <span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #E8EAFF; display: flex; align-items: center; justify-content: center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E3CFF" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/></svg>
+      </span>
+      <span style="font-size: 13px; line-height: 1.45; color: #34343E">Forgot your password? Ask your head to reset it. Your account works on this phone only.</span>
+    </div>
+  </form>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { show: false }; this.cell = 15; this.logoScale = 0.78; this.logoX = 0.98; this.logoY = 0.3; }
+  componentDidMount() { this.startGrid(); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); }
+  startGrid() {
+    const cv = this.cv; if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const D = this.cell || 18, LX = this.logoX ?? 0.5, LY = this.logoY ?? 0.5;
+    const LOGO = 'M357.45 119.52A144.84 144.84 0 1 0 150.55 322.27L185.84 286.97A94.93 94.93 0 1 1 322.15 154.82ZM184.68 288.05L287.17 185.56L322.43 220.81L255.19 288.05L324.35 357.22L289.1 392.47Z';
+    let W = 0, H = 0, cols = 0, rows = 0, mask = [], seed = [], cx = 0, cy = 0;
+    const setup = () => {
+      const p = cv.parentElement; W = p.clientWidth; H = p.clientHeight;
+      const dpr = window.devicePixelRatio || 1;
+      cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(W / D); rows = Math.ceil(H / D);
+      const size = Math.min(cols, rows) * (this.logoScale || 0.6);
+      const ox = (cols - size) * LX, oy = (rows - size) * LY;
+      cx = ox + size / 2; cy = oy + size / 2;
+      const off = document.createElement('canvas'); off.width = cols; off.height = rows;
+      const o = off.getContext('2d');
+      o.filter = 'blur(0.5px)';
+      o.translate(ox, oy); o.scale(size / 329.04, size / 329.04); o.translate(-68.48, -69.44);
+      o.fillStyle = '#fff'; o.fill(new Path2D(LOGO));
+      const d = o.getImageData(0, 0, cols, rows).data;
+      mask = []; seed = [];
+      for (let i = 0; i < cols * rows; i++) { mask.push(d[i * 4 + 3] / 255); seed.push(Math.random()); }
+    };
+    setup();
+    this.onResize = () => setup();
+    window.addEventListener('resize', this.onResize);
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const SEG = 6, CYC = SEG * 3, t0 = performance.now();
+    const cross = (x, y, s) => { ctx.moveTo(x - s, y - s); ctx.lineTo(x + s, y + s); ctx.moveTo(x + s, y - s); ctx.lineTo(x - s, y + s); };
+    const frame = (now) => {
+      const t = still ? SEG * 1.5 : (now - t0) / 1000;
+      const u = t % CYC, seg = Math.floor(u / SEG), fr = u % SEG, fade = sm(SEG - 1.6, SEG, fr);
+      const w = [0, 0, 0]; w[seg] += 1 - fade; w[(seg + 1) % 3] += fade;
+      const ease = sm(0, SEG, fr);
+      ctx.clearRect(0, 0, W, H);
+      const base = [[], [], [], []], hot = [[], [], [], [], [], []];
+      const reach = Math.hypot(cols, rows);
+      const sweep = -10 + ease * (cols * 0.6 + rows + 20);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const i = r * cols + c;
+        const band = Math.exp(-Math.pow(c * 0.6 + r - sweep, 2) / 10);
+        const logo = mask[i] * (0.82 + 0.18 * Math.sin(t * 1.4));
+        const dist = Math.hypot(c - cx, r - cy);
+        const rip = Math.pow(Math.max(0, Math.cos(dist * 0.42 - u * 1.6)), 6) * Math.exp(-dist / (reach * 0.28));
+        const v = Math.min(1, w[0] * band + w[1] * logo + w[2] * rip);
+        if (v > 0.12) { hot[Math.min(5, Math.floor(v * 6))].push(c, r, v); continue; }
+        const tw = Math.pow(0.5 + 0.5 * Math.sin(t * (0.5 + seed[i]) + seed[i] * 40), 18);
+        base[Math.min(3, Math.floor(tw * 4))].push(c, r);
+      }
+      ctx.lineCap = 'round';
+      for (let b = 0; b < 4; b++) {
+        const arr = base[b]; if (!arr.length) continue;
+        ctx.strokeStyle = 'rgba(255,255,255,' + (0.07 + b * 0.09).toFixed(3) + ')'; ctx.lineWidth = 1.2; ctx.beginPath();
+        for (let k = 0; k < arr.length; k += 2) cross(arr[k] * D + D / 2, arr[k + 1] * D + D / 2, D * 0.16);
+        ctx.stroke();
+      }
+      for (let b = 0; b < 6; b++) {
+        const arr = hot[b]; if (!arr.length) continue;
+        ctx.strokeStyle = 'rgba(255,128,74,' + (0.25 + b * 0.15).toFixed(3) + ')'; ctx.lineWidth = 1.8; ctx.beginPath();
+        for (let k = 0; k < arr.length; k += 3) cross(arr[k] * D + D / 2, arr[k + 1] * D + D / 2, D * (0.17 + 0.07 * arr[k + 2]));
+        ctx.stroke();
+      }
+      if (!still) this.raf = requestAnimationFrame(frame);
+    };
+    this.raf = requestAnimationFrame(frame);
+  }
+  renderVals() {
+    const s = this.state.show;
+    return { setCv: (el) => { this.cv = el; }, pwType: s ? 'text' : 'password', eyeLabel: s ? 'Hide password' : 'Show password', toggle: () => this.setState({ show: !s }) };
+  }
+}
+</script>
+</body>
+</html>

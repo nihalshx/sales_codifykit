@@ -1,0 +1,10 @@
+design/
+docs/
+CLAUDE.md
+pnpm-lock.yaml
+**/dist/
+**/.wrangler/
+apps/mobile/android/
+apps/mobile/ios/
+**/*.md
+**/worker-configuration.d.ts

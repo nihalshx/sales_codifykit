@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My leads</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E0E10;text-decoration:none}a:hover{color:#2E3CFF}
+.tab{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F4F4F2; color: #0E0E10; font-family: Outfit, system-ui, sans-serif; overflow: hidden">
+  <div style="height: 100%; overflow-y: auto; padding: 18px 18px 110px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+    <header style="display: flex; justify-content: space-between; align-items: center">
+      <a href="NAppToday.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <h1 style="margin: 0; font-size: 19px; font-weight: 500">My leads</h1>
+      <button type="button" aria-label="More" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0E0E10" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+    </header>
+
+    <div style="display: flex; gap: 8px">
+      <label style="flex: 1; display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 18px; border-radius: 999px; background: #FFFFFF">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6A6A72" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" placeholder="Search business or area" aria-label="Search leads" style="flex: 1; border: 0; outline: 0; font: inherit; font-size: 15px; background: transparent">
+      </label>
+      <button type="button" aria-label="Sort and filter" style="width: 50px; height: 50px; border-radius: 50%; border: 0; background: #0E0E10; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #6A6A72">Open leads</span><span style="font-size: 24px; font-weight: 400">10</span></div>
+      <div style="background: #E8EAFF; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #2E3CFF">Hot (score 50+)</span><span style="font-size: 24px; font-weight: 400; color: #1A2390">3</span></div>
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #6A6A72">Win rate</span><span style="font-size: 24px; font-weight: 400">21%</span></div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 500">Filter by stage</h2>
+      <span style="font-size: 12px; color: #6A6A72">Sort: Score</span>
+    </div>
+    <div role="tablist" aria-label="Stage" style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -18px; padding: 0 18px 2px">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+        <button type="button" role="tab" aria-selected="{{f.sel}}" onClick="{{f.pick}}" style="flex: none; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 6px 0 14px; border-radius: 999px; border: 0; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; background: {{f.bg}}; color: {{f.fg}}">{{f.label}}<span style="min-width: 26px; height: 28px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; background: {{f.cbg}}; color: {{f.cfg}}">{{f.n}}</span></button>
+      </sc-for>
+    </div>
+
+    <sc-for list="{{leads}}" as="l" hint-placeholder-count="3">
+      <article style="background: #FFFFFF; border-radius: 24px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: {{l.avBg}}; color: {{l.avFg}}; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px">{{l.ini}}</span>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 500">{{l.name}}</span><span style="font-size: 12px; color: #6A6A72">{{l.meta}}</span></div>
+          <a href="NAppLead.dc.html" aria-label="Open {{l.name}}" style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #ECECEA; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+        <div style="background: #F6F6F4; border-radius: 16px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+          <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 11px; color: #6A6A72">Top problem</span><span style="font-size: 14px; font-weight: 500">{{l.problem}}</span></div>
+          <span style="flex: none; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: {{l.stBg}}; color: {{l.stFg}}">{{l.status}}</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #6A6A72">Score<div style="flex: 1; height: 6px; border-radius: 3px; background: #EFEFEC"><div style="height: 6px; border-radius: 3px; background: #0E0E10; width: {{l.w}}"></div></div><span style="color: #0E0E10; font-weight: 600">{{l.score}}</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 12px; color: #6A6A72">{{l.last}}</span>
+          <div style="display: flex; gap: 8px">
+            <a href="#" aria-label="WhatsApp {{l.name}}" style="width: 40px; height: 40px; border-radius: 50%; background: #DDF7E8; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F6B37" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+            <a href="NAppOutcome.dc.html" aria-label="Call {{l.name}}" style="width: 40px; height: 40px; border-radius: 50%; background: #0E0E10; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </sc-for>
+  </div>
+
+  <nav aria-label="Tabs" style="position: absolute; left: 18px; right: 18px; bottom: 18px; height: 64px; border-radius: 999px; background: #0E0E10; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 10px 24px rgba(14,14,16,.25)">
+    <a href="NAppToday.dc.html" class="tab" aria-label="Today"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <a href="#" class="tab" aria-label="Leads" aria-current="page" style="background: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></a>
+    <a href="NAppFollowups.dc.html" class="tab" aria-label="Follow-ups"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg></a>
+    <a href="#" class="tab" aria-label="My stats"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { f: 'All' }; }
+  renderVals() {
+    const st = { New: ['#EFEFEC', '#34343E'], 'Call back': ['#FFEBCF', '#7A4A00'], 'No answer': ['#FFEBCF', '#7A4A00'], Interested: ['#E8EAFF', '#2430D9'], 'Meeting set': ['#DDF7E8', '#0F6B37'] };
+    const av = [['#E8EAFF', '#2430D9'], ['#DDF7E8', '#0F6B37'], ['#FFEBCF', '#7A4A00']];
+    const all = [
+      ['PD', 'Pearl Dental Care', 'Dentist · Kakkanad', 'Outdated website', 'Call back', 78, 'Called 22 Nov'],
+      ['CC', 'Crown & Care Dental', 'Dental clinic · Thrikkakara', 'No Instagram', 'New', 51, 'Not called yet'],
+      ['PS', 'Pristine Dental Studio', 'Cosmetic dentist · Infopark', 'No website', 'New', 50, 'Not called yet'],
+      ['KD', 'Kochi Dental Hub', 'Dental clinic · Edachira', 'No website', 'No answer', 47, '2 attempts'],
+      ['ID', 'Infopark Dental Clinic', 'Dental clinic · Infopark', 'No website', 'Interested', 35, 'Called 23 Nov'],
+      ['SL', 'Smile Line Orthodontics', 'Orthodontist · Kakkanad', 'Ready for ads', 'Meeting set', 0, 'Meeting Fri 11 am'],
+    ];
+    const groups = { All: null, New: ['New'], 'Call back': ['Call back', 'No answer'], Interested: ['Interested', 'Meeting set'] };
+    const f = this.state.f;
+    const leads = all.filter((l) => !groups[f] || groups[f].includes(l[4])).map((l, i) => ({
+      ini: l[0], name: l[1], meta: l[2], problem: l[3], status: l[4], stBg: st[l[4]][0], stFg: st[l[4]][1],
+      score: l[5], w: l[5] + '%', last: l[6], avBg: av[i % 3][0], avFg: av[i % 3][1],
+    }));
+    return {
+      leads,
+      filters: Object.keys(groups).map((k) => {
+        const on = f === k;
+        return { label: k, n: all.filter((l) => !groups[k] || groups[k].includes(l[4])).length, sel: on ? 'true' : 'false',
+          bg: on ? '#0E0E10' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0E0E10', cbg: on ? '#B9BEFF' : '#F1F1EE', cfg: on ? '#0F1660' : '#34343E',
+          pick: () => this.setState({ f: k }) };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

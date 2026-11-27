@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F1}
+a{color:#0B0B0C;text-decoration:none}a:hover{color:#444}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;color:#B8B8B3;font-size:14px;font-weight:500}
+.nav a:hover{background:#1C1C1E;color:#fff}
+th{font-size:12px;font-weight:600;color:#5E5E59;text-align:left;padding:12px 16px;border-bottom:1px solid #E7E7E3;text-transform:uppercase;letter-spacing:.04em}
+td{padding:14px 16px;border-bottom:1px solid #EFEFEB;font-size:14px;color:#0B0B0C}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: #0B0B0C">
+  <aside style="flex: 1 1 240px; max-width: 260px; background: #0B0B0C; padding: 28px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+    <img src="../../assets/codifykit-logo-white.svg" alt="Codifykit" style="width: 150px; height: auto; margin-left: 8px">
+    <nav class="nav" aria-label="Main" style="display: flex; flex-direction: column; gap: 4px">
+      <a href="#" style="background: #FFFFFF; color: #0B0B0C">Dashboard</a>
+      <a href="Leads.dc.html">Leads &amp; upload</a>
+      <a href="Team.dc.html">Team</a>
+      <a href="Targets.dc.html">Targets</a>
+      <a href="#">Follow-ups</a>
+      <a href="Reports.dc.html">Reports</a>
+      <a href="#">Audit log</a>
+      <a href="#">Settings</a>
+    </nav>
+    <div style="margin-top: auto; padding: 14px; border-radius: 12px; background: #1C1C1E; display: flex; gap: 12px; align-items: center">
+      <div style="width: 36px; height: 36px; border-radius: 50%; background: #FFFFFF; color: #0B0B0C; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">AD</div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="color: #FFFFFF; font-size: 14px; font-weight: 600">Admin</span>
+        <span style="color: #9A9A95; font-size: 12px">Full access · 2FA on</span>
+      </div>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+    <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; color: #5E5E59">Friday, 27 November · Working hours 10:00–19:00</span>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -0.02em">Team performance today</h1>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; background: #FFFFFF; border: 1px solid #E7E7E3; border-radius: 10px; padding: 0 12px; height: 44px">
+          <span style="color: #5E5E59">Team</span>
+          <select style="border: 0; font: inherit; background: transparent"><option>All heads</option><option>Team North</option><option>Team South</option></select>
+        </label>
+        <a href="Leads.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 10px; background: #0B0B0C; color: #FFFFFF; font-size: 14px; font-weight: 600">+ Upload leads</a>
+      </div>
+    </header>
+
+    <section aria-label="Today's totals" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+      <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+        <div style="background: #FFFFFF; border: 1px solid #E7E7E3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; color: #5E5E59; font-weight: 500">{{k.label}}</span>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.02em">{{k.value}}</span>
+          <span style="font-size: 12px; color: #5E5E59">{{k.sub}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <section aria-label="Executives" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E7E7E3; border-radius: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 18px 20px">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 600">Sales executives</h2>
+          <span style="font-size: 12px; color: #5E5E59">Sample data · updates live</span>
+        </div>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; min-width: 720px">
+            <thead><tr><th>Executive</th><th>Calls vs target</th><th>Connected</th><th>Talk time</th><th>Last call</th><th>Status</th></tr></thead>
+            <tbody>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+                <tr>
+                  <td><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{r.name}}</span><span style="font-size: 12px; color: #5E5E59">{{r.device}}</span></div></td>
+                  <td style="min-width: 160px"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px">{{r.calls}}</span><div style="height: 6px; border-radius: 3px; background: #EFEFEB"><div style="height: 6px; border-radius: 3px; width: {{r.pct}}; background: {{r.bar}}"></div></div></div></td>
+                  <td>{{r.connected}}</td>
+                  <td><div style="display: flex; flex-direction: column; gap: 2px"><span>{{r.mins}}</span><span style="font-size: 11px; color: #5E5E59">{{r.kind}}</span></div></td>
+                  <td style="color: #5E5E59">{{r.last}}</td>
+                  <td><span style="display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{r.chipBg}}; color: {{r.chipFg}}">{{r.status}}</span></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside aria-label="Alerts" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
+        <section style="background: #FFFFFF; border: 1px solid #E7E7E3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 600">Alerts</h2>
+          <sc-for list="{{alerts}}" as="a" hint-placeholder-count="4">
+            <div style="display: flex; gap: 12px; align-items: flex-start">
+              <span aria-hidden="true" style="flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: {{a.dot}}"></span>
+              <div style="display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 14px; font-weight: 600">{{a.title}}</span>
+                <span style="font-size: 13px; color: #5E5E59">{{a.body}}</span>
+              </div>
+            </div>
+          </sc-for>
+        </section>
+        <section style="background: #0B0B0C; color: #FFFFFF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 600">Lead funnel · this week</h2>
+          <sc-for list="{{funnel}}" as="f" hint-placeholder-count="5">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #D4D4CF">{{f.label}}</span><span style="font-weight: 600">{{f.n}}</span></div>
+              <div style="height: 6px; border-radius: 3px; background: #2A2A2C"><div style="height: 6px; border-radius: 3px; background: #FFFFFF; width: {{f.w}}"></div></div>
+            </div>
+          </sc-for>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const chip = {
+      'On track': ['#DCF3E5', '#0E5A32'],
+      'Behind': ['#FDEBD3', '#7A4300'],
+      'Idle 52 min': ['#FBE0DE', '#8A1C14'],
+    };
+    const bar = { 'On track': '#16A35A', 'Behind': '#E08A00', 'Idle 52 min': '#D23A2E' };
+    const raw = [
+      ['Priya S.', 'Android · verified', '38 / 40', '95%', '24', '1h 42m', 'Verified', '2 min ago', 'On track'],
+      ['Rahul K.', 'Android · verified', '31 / 40', '78%', '17', '1h 05m', 'Verified', '6 min ago', 'On track'],
+      ['Aisha M.', 'iPhone · web app', '22 / 40', '55%', '12', '≈ 48m', 'Estimated', '14 min ago', 'Behind'],
+      ['Vikram J.', 'Android · verified', '19 / 40', '48%', '9', '32m', 'Verified', '21 min ago', 'Behind'],
+      ['Neha P.', 'Android · verified', '11 / 40', '28%', '5', '14m', 'Verified', '52 min ago', 'Idle 52 min'],
+    ];
+    const rows = raw.map((r) => ({
+      name: r[0], device: r[1], calls: r[2], pct: r[3], connected: r[4], mins: r[5], kind: r[6], last: r[7], status: r[8],
+      chipBg: chip[r[8]][0], chipFg: chip[r[8]][1], bar: bar[r[8]],
+    }));
+    return {
+      kpis: [
+        { label: 'Calls today', value: '121', sub: 'Team target 200' },
+        { label: 'Connected', value: '67', sub: '55% connect rate' },
+        { label: 'Talk time', value: '4h 21m', sub: 'Android verified + iPhone estimated' },
+        { label: 'Follow-ups due', value: '18', sub: '3 missed' },
+      ],
+      rows,
+      alerts: [
+        { dot: '#D23A2E', title: 'Neha P. is idle', body: 'No calls in 52 minutes during working hours.' },
+        { dot: '#E08A00', title: '3 follow-ups missed', body: 'Vikram J. (2), Aisha M. (1). Due before 15:00.' },
+        { dot: '#E08A00', title: '6 short calls flagged', body: 'Calls under 10 seconds marked as connected.' },
+        { dot: '#16A35A', title: 'Deal fixed', body: 'Priya S. booked a meeting with a dental clinic.' },
+      ],
+      funnel: [
+        { label: 'New', n: '420', w: '100%' },
+        { label: 'Contacted', n: '286', w: '68%' },
+        { label: 'Interested', n: '74', w: '18%' },
+        { label: 'Meeting', n: '21', w: '5%' },
+        { label: 'Won', n: '6', w: '2%' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

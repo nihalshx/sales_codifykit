@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E9E6}
+a{color:#0E0E10;text-decoration:none}a:hover{color:#2E3CFF}
+.pill{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border-radius:999px;background:#FFFFFF;font-size:15px;white-space:nowrap}
+.tool{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid #E4E4E0;background:#FFFFFF;font:inherit;font-size:13px;color:#0E0E10}
+.circ{width:44px;height:44px;border-radius:50%;background:#FFFFFF;border:0;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="min-height: 1000px; box-sizing: border-box; padding: 20px; font-family: Outfit, system-ui, sans-serif; color: #0E0E10">
+  <div style="background: #F4F4F2; border-radius: 32px; padding: 22px; display: flex; flex-direction: column; gap: 18px; max-width: 1400px; margin: 0 auto">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+      <img src="../assets/codifykit-icon-black.svg" alt="Codifykit" style="width: 40px; height: 40px">
+      <div style="flex: 1 1 420px; display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 8px 0 20px; border-radius: 999px; background: #FFFFFF; min-width: 0">
+        <span style="font-size: 16px; font-weight: 500; white-space: nowrap">Live now</span>
+        <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; white-space: nowrap">Fri, 27 Nov</span>
+        <div style="flex: 1; min-width: 120px; height: 40px; border-radius: 999px; background: #EDEDEA; position: relative; overflow: hidden">
+          <div style="position: absolute; inset: 0 38% 0 0; border-radius: 999px; background: #2E3CFF; display: flex; align-items: center; gap: 4px; padding-left: 6px">
+            <span style="width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">PS</span>
+            <span style="width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">RK</span>
+            <span style="font-size: 12px; font-weight: 600; color: #FFFFFF; padding-left: 4px; white-space: nowrap">4 on a call · 62% of day done</span>
+          </div>
+        </div>
+        <a href="#" aria-label="Open live view" class="circ" style="border: 1px solid #E4E4E0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
+      <button type="button" class="circ" aria-label="Alerts, 3 new" style="position: relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span style="position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: #F0574A"></span></button>
+      <span style="width: 44px; height: 44px; border-radius: 50%; background: #0E0E10; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">AD</span>
+    </header>
+
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+      <span class="circ" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0E0E10"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+      <span style="font-size: 28px; font-weight: 400; margin: 0 14px 0 6px">Sales</span>
+      <a href="#" class="pill" style="background: #2E3CFF; color: #FFFFFF">Dashboard</a>
+      <a href="NUpload.dc.html" class="pill">Leads &amp; upload</a>
+      <a href="NExec.dc.html" class="pill">Team</a>
+      <a href="#" class="pill">Targets</a>
+      <a href="#" class="pill">Reports</a>
+      <span style="flex: 1"></span>
+      <span style="display: flex; align-items: center; height: 48px; padding: 0 6px 0 4px; border-radius: 999px; background: #DCDDFB">
+        <span style="width: 38px; height: 38px; border-radius: 50%; background: #FFFFFF; border: 2px solid #DCDDFB; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">PS</span>
+        <span style="width: 38px; height: 38px; margin-left: -10px; border-radius: 50%; background: #DDF7E8; border: 2px solid #DCDDFB; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">RK</span>
+        <span style="width: 38px; height: 38px; margin-left: -10px; border-radius: 50%; background: #FFEBCF; border: 2px solid #DCDDFB; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">AM</span>
+        <span style="padding: 0 10px; font-size: 14px; font-weight: 600">11</span>
+      </span>
+    </nav>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <aside aria-label="Executives" style="flex: 1 1 280px; max-width: 340px; background: #FFFFFF; border-radius: 26px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 6px"><h2 style="margin: 0; font-size: 19px; font-weight: 500">Executives</h2><span style="font-size: 13px; color: #6A6A72">Today</span></div>
+        <div style="border-radius: 22px; background: #F4F4F2; padding: 10px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="width: 44px; height: 44px; border-radius: 50%; background: #E8EAFF; color: #2430D9; display: flex; align-items: center; justify-content: center; font-weight: 600">PS</span>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 500">Priya S.</span><span style="display: flex; gap: 4px"><span style="font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #0E0E10; color: #FFFFFF">On a call</span><span style="font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #E4E4E0">Android</span></span></div>
+          </div>
+          <div style="border-radius: 18px; padding: 16px; background: #DCDDFB; display: flex; flex-direction: column; align-items: center; gap: 2px">
+            <span style="font-size: 13px; color: #1A2390">Calls today</span>
+            <span style="font-size: 36px; font-weight: 300">38 <span style="font-size: 16px">/ 40</span></span>
+            <svg viewBox="0 0 240 70" width="100%" height="70" aria-hidden="true"><polyline points="5,55 40,40 75,48 110,22 145,34 180,28 215,10" fill="none" stroke="#FFFFFF" stroke-width="2"/><g fill="#0E0E10"><circle cx="40" cy="40" r="3"/><circle cx="110" cy="22" r="3"/><circle cx="180" cy="28" r="3"/><circle cx="215" cy="10" r="3"/></g></svg>
+            <span style="font-size: 12px; color: #1A2390">10:00 → now</span>
+          </div>
+        </div>
+        <sc-for list="{{others}}" as="o" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 6px 4px">
+            <span style="width: 40px; height: 40px; border-radius: 50%; background: {{o.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">{{o.ini}}</span>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 500">{{o.name}}</span><span style="display: flex; gap: 4px"><span style="font-size: 11px; padding: 3px 8px; border-radius: 6px; background: {{o.tagBg}}; color: {{o.tagFg}}">{{o.tag}}</span><span style="font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #E4E4E0">{{o.calls}}</span></span></div>
+            <a href="NExec.dc.html" aria-label="Open {{o.name}}" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid #E4E4E0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0E0E10" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></a>
+          </div>
+        </sc-for>
+      </aside>
+
+      <main style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <a href="NUpload.dc.html" class="tool">+ Upload leads</a>
+          <button type="button" class="tool">Assign leads</button>
+          <button type="button" class="tool">Set targets</button>
+          <button type="button" class="tool">Refresh</button>
+          <button type="button" class="tool">Export to Excel</button>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; justify-content: space-between">
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #6A6A72">Whole team · today</span><h1 style="margin: 0; font-size: 34px; font-weight: 400; letter-spacing: -0.02em">Team performance</h1></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 28px">
+            <sc-for list="{{kpis}}" as="k" hint-placeholder-count="3">
+              <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 40px; font-weight: 300; letter-spacing: -0.02em">{{k.v}}</span><span style="font-size: 14px; color: #6A6A72">{{k.l}}</span><span style="font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: {{k.bg}}; color: {{k.fg}}">{{k.d}}</span></div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 14px">
+          <section aria-label="Calls by hour" style="flex: 1 1 340px; background: #F4F4F2; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 19px; font-weight: 500">Calls by hour</h2><a href="#" class="tool" style="height: 34px">View report ↗</a></div>
+            <div style="display: flex; align-items: flex-end; gap: 10px; height: 170px">
+              <sc-for list="{{hours}}" as="h" hint-placeholder-count="6">
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+                  <span style="font-size: 12px; color: #6A6A72">{{h.t}}</span>
+                  <div style="width: 100%; max-width: 56px; height: {{h.c}}; border-radius: 12px; background: #2E3CFF"></div>
+                  <div style="width: 100%; max-width: 56px; height: {{h.n}}; border-radius: 12px; background: #C9CDFF"></div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 16px; font-size: 12px; color: #34343E"><span style="display: flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: #2E3CFF"></span>Connected</span><span style="display: flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: #C9CDFF"></span>Not connected</span></div>
+          </section>
+
+          <section aria-label="Lead pipeline" style="flex: 1 1 300px; background: #F4F4F2; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 19px; font-weight: 500">Pipeline · this week</h2></div>
+            <div style="display: flex; gap: 14px; align-items: center; flex: 1">
+              <div style="display: flex; flex-direction: column"><span style="font-size: 52px; font-weight: 200; letter-spacing: -0.03em; line-height: 1">420</span><span style="font-size: 13px; color: #6A6A72">leads in play</span></div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+                <sc-for list="{{funnel}}" as="f" hint-placeholder-count="4">
+                  <div style="height: 34px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 12px; font-weight: 500; background: {{f.bg}}; color: {{f.fg}}; width: {{f.w}}; box-sizing: border-box"><span>{{f.l}}</span><span>{{f.n}}</span></div>
+                </sc-for>
+              </div>
+            </div>
+          </section>
+
+          <section aria-label="Alerts" style="flex: 1 1 260px; background: #F4F4F2; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+            <h2 style="margin: 0; font-size: 19px; font-weight: 500">Alerts</h2>
+            <sc-for list="{{alerts}}" as="a" hint-placeholder-count="3">
+              <div style="display: flex; gap: 10px; align-items: flex-start; background: #FFFFFF; border-radius: 16px; padding: 10px 12px">
+                <span style="flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: {{a.dot}}"></span>
+                <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">{{a.t}}</span><span style="font-size: 12px; color: #6A6A72">{{a.b}}</span></div>
+              </div>
+            </sc-for>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const hrs = [['10', 14, 10], ['11', 18, 12], ['12', 16, 14], ['14', 13, 15], ['15', 17, 11], ['16', 22, 10]];
+    return {
+      others: [
+        { ini: 'RK', name: 'Rahul K.', bg: '#DDF7E8', tag: 'Online', tagBg: '#0E0E10', tagFg: '#FFFFFF', calls: '31 calls' },
+        { ini: 'AM', name: 'Aisha M.', bg: '#FFEBCF', tag: 'Behind', tagBg: '#FFEBCF', tagFg: '#7A4A00', calls: '22 calls' },
+        { ini: 'VJ', name: 'Vikram J.', bg: '#E8EAFF', tag: 'Behind', tagBg: '#FFEBCF', tagFg: '#7A4A00', calls: '19 calls' },
+        { ini: 'NP', name: 'Neha P.', bg: '#FFE0DC', tag: 'Idle 52 min', tagBg: '#FFE0DC', tagFg: '#A1261C', calls: '11 calls' },
+      ],
+      kpis: [
+        { v: '121', l: 'Calls', d: '▲ 12%', bg: '#8BEFA9', fg: '#0B4A26' },
+        { v: '4h 21m', l: 'Talk', d: '▲ 6%', bg: '#8BEFA9', fg: '#0B4A26' },
+        { v: '3', l: 'Missed follow-ups', d: '▼ act', bg: '#FFB4AC', fg: '#6E140C' },
+      ],
+      hours: hrs.map(([t, c, n]) => ({ t: t + ':00', c: c * 4 + 'px', n: n * 4 + 'px' })),
+      funnel: [
+        { l: 'Contacted', n: 286, w: '100%', bg: '#2E3CFF', fg: '#FFFFFF' },
+        { l: 'Interested', n: 74, w: '82%', bg: '#DCDDFB', fg: '#0E0E10' },
+        { l: 'Meeting', n: 21, w: '64%', bg: '#FFFFFF', fg: '#0E0E10' },
+        { l: 'Won', n: 6, w: '48%', bg: '#0E0E10', fg: '#FFFFFF' },
+      ],
+      alerts: [
+        { dot: '#F0574A', t: 'Neha P. is idle', b: 'No calls in 52 min' },
+        { dot: '#E0A030', t: '3 follow-ups missed', b: 'Vikram J. (2), Aisha M. (1)' },
+        { dot: '#2FBF71', t: 'Meeting set', b: 'Smile Line Orthodontics · Fri 11 am' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

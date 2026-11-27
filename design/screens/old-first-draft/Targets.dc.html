@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Targets</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F1}
+a{color:#0B0B0C;text-decoration:none}a:hover{color:#444}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;color:#B8B8B3;font-size:14px;font-weight:500}
+.nav a:hover{background:#1C1C1E;color:#fff}
+th{font-size:12px;font-weight:600;color:#5E5E59;text-align:left;padding:12px 16px;border-bottom:1px solid #E7E7E3;text-transform:uppercase;letter-spacing:.04em}
+td{padding:12px 16px;border-bottom:1px solid #EFEFEB;font-size:14px}
+input.n{width:72px;height:38px;border:1px solid #D6D6D1;border-radius:8px;padding:0 10px;font:inherit;font-size:14px}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: #0B0B0C">
+  <aside style="flex: 1 1 240px; max-width: 260px; background: #0B0B0C; padding: 28px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+    <img src="../../assets/codifykit-logo-white.svg" alt="Codifykit" style="width: 150px; height: auto; margin-left: 8px">
+    <nav class="nav" aria-label="Main" style="display: flex; flex-direction: column; gap: 4px">
+      <a href="Main.dc.html">Dashboard</a>
+      <a href="Leads.dc.html">Leads &amp; upload</a>
+      <a href="Team.dc.html">Team</a>
+      <a href="#" style="background: #FFFFFF; color: #0B0B0C">Targets</a>
+      <a href="Reports.dc.html">Reports</a>
+    </nav>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; color: #5E5E59">Team North · applies from tomorrow</span>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -0.02em">Targets</h1>
+      </div>
+      <div role="tablist" aria-label="Period" style="display: flex; padding: 4px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E7E7E3">
+        <button type="button" role="tab" aria-selected="true" style="height: 38px; padding: 0 16px; border: 0; border-radius: 9px; background: #0B0B0C; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600">Daily</button>
+        <button type="button" role="tab" aria-selected="false" style="height: 38px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; font: inherit; font-size: 14px; font-weight: 600">Weekly</button>
+      </div>
+    </header>
+
+    <section aria-label="Team default" style="background: #0B0B0C; color: #FFFFFF; border-radius: 16px; padding: 22px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end">
+      <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600">Team default</h2>
+        <span style="font-size: 13px; color: #B8B8B3">Everyone gets this unless you set their own below.</span>
+      </div>
+      <sc-for list="{{defaults}}" as="d" hint-placeholder-count="3">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #B8B8B3">{{d.label}}
+          <input type="number" value="{{d.v}}" style="width: 120px; height: 46px; border: 1px solid #3A3A37; border-radius: 10px; padding: 0 12px; background: #1C1C1E; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 600">
+        </label>
+      </sc-for>
+      <button type="button" style="height: 46px; padding: 0 20px; border: 0; border-radius: 10px; background: #FFFFFF; color: #0B0B0C; font: inherit; font-size: 14px; font-weight: 600">Apply to team</button>
+    </section>
+
+    <section aria-label="Per executive" style="background: #FFFFFF; border: 1px solid #E7E7E3; border-radius: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; flex-wrap: wrap; gap: 8px">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600">Per executive</h2>
+        <span style="font-size: 12px; color: #5E5E59">iPhone users: minutes are estimated, so targets use calls only</span>
+      </div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; min-width: 820px">
+          <thead><tr><th>Executive</th><th>Min calls</th><th>Min connected</th><th>Min talk time</th><th>Last 7 days hit rate</th><th>Notes</th></tr></thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+              <tr>
+                <td><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{r.name}}</span><span style="font-size: 12px; color: #5E5E59">{{r.device}}</span></div></td>
+                <td><input class="n" type="number" value="{{r.calls}}" aria-label="Minimum calls"></td>
+                <td><input class="n" type="number" value="{{r.conn}}" aria-label="Minimum connected"></td>
+                <td style="color: {{r.minFg}}">{{r.mins}}</td>
+                <td>
+                  <div style="display: flex; gap: 4px" aria-label="{{r.hitLabel}}">
+                    <sc-for list="{{r.days}}" as="d" hint-placeholder-count="7"><span style="width: 18px; height: 18px; border-radius: 5px; background: {{d}}"></span></sc-for>
+                  </div>
+                </td>
+                <td style="font-size: 13px; color: #5E5E59">{{r.note}}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <div style="display: flex; gap: 16px; padding: 14px 20px; font-size: 12px; color: #5E5E59; flex-wrap: wrap">
+        <span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; background: #16A35A"></span>Hit</span>
+        <span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; background: #F2B44C"></span>Above 70%</span>
+        <span style="display: flex; gap: 6px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; background: #D23A2E"></span>Missed</span>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const c = { h: '#16A35A', a: '#F2B44C', m: '#D23A2E' };
+    const d = (s) => s.split('').map((k) => c[k]);
+    const rows = [
+      ['Priya S.', 'Android', 40, 20, '90 min', 'hhhhhha', 'Top performer'],
+      ['Rahul K.', 'Android', 40, 20, '90 min', 'hahhahh', ''],
+      ['Aisha M.', 'iPhone web app', 40, 20, 'Not used', 'aamahaa', 'Calls only'],
+      ['Vikram J.', 'Android', 35, 15, '60 min', 'amamaha', 'New joiner · lower target'],
+      ['Neha P.', 'Android', 40, 20, '90 min', 'mmaamma', 'Idle alerts this week'],
+    ].map((r) => ({
+      name: r[0], device: r[1], calls: r[2], conn: r[3], mins: r[4], minFg: r[4] === 'Not used' ? '#5E5E59' : '#0B0B0C',
+      days: d(r[5]), hitLabel: r[5].split('').filter((x) => x === 'h').length + ' of 7 days hit', note: r[6],
+    }));
+    return {
+      defaults: [{ label: 'Min calls', v: 40 }, { label: 'Min connected', v: 20 }, { label: 'Min talk minutes', v: 90 }],
+      rows,
+    };
+  }
+}
+</script>
+</body>
+</html>

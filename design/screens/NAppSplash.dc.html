@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Startup animation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.T{animation-duration:4.2s;animation-iteration-count:infinite;animation-fill-mode:both}
+.bg{animation-name:bg;animation-timing-function:steps(1,end)}
+@keyframes bg{0%{background:#FFFFFF}14%{background:#DCDDFB}22%{background:#2E3CFF}44%{background:#6670FF}54%{background:#DCDDFB}58%,100%{background:#FFFFFF}}
+.stage{perspective:900px}
+.obj{transform-style:preserve-3d;animation-name:spin;animation-timing-function:cubic-bezier(.55,0,.25,1)}
+@keyframes spin{
+0%,10%{transform:scale(1) rotateX(0) rotateY(0) rotateZ(0)}
+20%{transform:scale(1.35) rotateX(58deg) rotateY(-12deg) rotateZ(-28deg)}
+34%{transform:scale(3.1) rotateX(40deg) rotateY(-62deg) rotateZ(-18deg)}
+44%{transform:scale(2.4) rotateX(-20deg) rotateY(-130deg) rotateZ(10deg)}
+52%{transform:scale(1.5) rotateX(-55deg) rotateY(-200deg) rotateZ(24deg)}
+60%{transform:scale(1.05) rotateX(-8deg) rotateY(-350deg) rotateZ(2deg)}
+64%{transform:scale(.97) rotateX(4deg) rotateY(-362deg) rotateZ(-1deg)}
+68%,100%{transform:scale(1) rotateX(0) rotateY(-360deg) rotateZ(0)}}
+.L{position:absolute;inset:0;width:150px;height:150px}
+.word{animation-name:word;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes word{0%,64%{opacity:0;transform:translateY(16px);clip-path:inset(0 100% 0 0)}76%,100%{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}}
+.tag{animation-name:tag;animation-timing-function:ease-out}
+@keyframes tag{0%,72%{opacity:0}84%,100%{opacity:1}}
+.flash{animation-name:flash;animation-timing-function:ease-out}
+@keyframes flash{0%,21.9%{opacity:0}22%{opacity:.5}26%,100%{opacity:0}}
+</style>
+</helmet>
+<div class="T bg" role="img" aria-label="Codifykit startup animation" style="position: relative; width: 390px; height: 844px; overflow: hidden; font-family: Outfit, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px">
+  <span class="T flash" style="position: absolute; inset: 0; background: #FFFFFF; pointer-events: none"></span>
+  <div class="stage" style="width: 150px; height: 150px">
+    <div class="T obj" style="position: relative; width: 150px; height: 150px">
+      <sc-for list="{{layers}}" as="l" hint-placeholder-count="14">
+        <svg class="L" viewBox="68.48 69.44 329.04 329.04" aria-hidden="true" style="transform: translateZ({{l.z}})">
+          <path d="M357.45 119.52A144.84 144.84 0 1 0 150.55 322.27L185.84 286.97A94.93 94.93 0 1 1 322.15 154.82ZM184.68 288.05L287.17 185.56L322.43 220.81L255.19 288.05L324.35 357.22L289.1 392.47Z" fill="{{l.c}}"/>
+        </svg>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+    <img class="T word" src="../assets/codifykit-logo-black.svg" alt="" style="width: 196px; height: auto">
+    <span class="T tag" style="font-size: 15px; color: #4A4F6E; letter-spacing: .02em">Every call counts.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const n = 14, depth = 26, layers = [];
+    for (let i = n - 1; i >= 0; i--) {
+      const z = -(i / (n - 1)) * depth;
+      const c = i === 0 ? '#0E0E10' : i === n - 1 ? '#0E0E10' : (i < 3 ? '#F4F5FF' : '#FFFFFF');
+      layers.push({ z: z.toFixed(1) + 'px', c });
+    }
+    return { layers };
+  }
+}
+</script>
+</body>
+</html>

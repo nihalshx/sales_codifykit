@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lead detail (dark)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F4F4F1;text-decoration:none}a:hover{color:#CCC}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0B0B0C; color: #F4F4F1; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 18px 8px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="AppTodayDark.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 50%; background: #19191B; border: 1px solid #2C2C2F; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F4F1" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <span style="font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: #FDEBD3; color: #7A4300">Call back · after 5 pm</span>
+    </div>
+
+    <div style="display: flex; gap: 14px; align-items: center">
+      <div style="flex: none; width: 56px; height: 56px; border-radius: 16px; background: #F4F4F1; color: #19191B; display: flex; flex-direction: column; align-items: center; justify-content: center">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; line-height: 1">78</span>
+        <span style="font-size: 9px; font-weight: 600; color: #5E5E59; letter-spacing: .06em">SCORE</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Pearl Dental Care</h1>
+        <span style="font-size: 13px; color: #A3A39E">Dentist · Kakkanad · Attempt 2</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{contacts}}" as="c" hint-placeholder-count="4">
+        <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border-radius: 14px; background: #19191B; border: 1px solid #2C2C2F; font-size: 12px; font-weight: 600; color: {{c.fg}}">
+          <span style="width: 36px; height: 36px; border-radius: 50%; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; color: {{c.ic}}" aria-hidden="true">{{c.glyph}}</span>
+          {{c.label}}
+        </a>
+      </sc-for>
+    </div>
+    <div style="display: flex; justify-content: space-between; font-size: 12px; color: #A3A39E; padding: 0 2px">
+      <span>+91 90000 00002 · Mobile</span><span>pearldentalcare.example</span>
+    </div>
+
+    <section aria-label="Call script" style="background: #F4F4F1; color: #19191B; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 600; color: #5E5E59; letter-spacing: .06em">OPENING LINE</span>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5">“Hi, am I speaking with Pearl Dental Care? I'm <b>Priya</b> from Codifykit. I noticed your website design looks a bit dated and your Instagram posts could look more professional. Would you have 10 minutes this week for a quick chat?”</p>
+    </section>
+
+    <section aria-label="Problems found" style="background: #19191B; border: 1px solid #2C2C2F; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Problems found · 11</h2><a href="#" style="font-size: 13px; color: #A3A39E">See all</a></div>
+      <sc-for list="{{problems}}" as="p" hint-placeholder-count="4">
+        <div style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4"><span aria-hidden="true" style="flex: none; width: 6px; height: 6px; border-radius: 50%; background: #D23A2E; margin-top: 6px"></span>{{p}}</div>
+      </sc-for>
+    </section>
+
+    <section aria-label="Services to pitch" style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600">Pitch these</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{pitch}}" as="s" hint-placeholder-count="4">
+          <span style="font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: #19191B; border: 1px solid #3A3A3D">{{s}}</span>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-label="History" style="background: #19191B; border: 1px solid #2C2C2F; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600">Last: Call back</span><span style="color: #A3A39E">22 Nov · 1m 52s</span></div>
+      <span style="font-size: 13px; color: #C9C9C4">Asked to call after 5 pm.</span>
+    </section>
+  </div>
+
+  <div style="flex: none; padding: 12px 18px 26px; border-top: 1px solid #2C2C2F; background: #0B0B0C">
+    <a href="AppOutcomeDark.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 58px; border-radius: 16px; background: #F4F4F1; color: #19191B; font-size: 17px; font-weight: 600">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#19191B" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      Call now
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      contacts: [
+        { label: 'Call', glyph: '☏', bg: '#F4F4F1', ic: '#19191B', fg: '#F4F4F1' },
+        { label: 'WhatsApp', glyph: 'W', bg: '#DCF3E5', ic: '#0E5A32', fg: '#F4F4F1' },
+        { label: 'Instagram', glyph: 'IG', bg: '#0B0B0C', ic: '#F4F4F1', fg: '#F4F4F1' },
+        { label: 'Website', glyph: 'www', bg: '#0B0B0C', ic: '#F4F4F1', fg: '#F4F4F1' },
+      ],
+      problems: [
+        'Website design looks outdated (AI score 3/10)',
+        'Instagram not active since March 2026',
+        'Website not mobile-friendly, no HTTPS, slow (4.3 s)',
+        'Reviews: hard to reach by phone, hard to book',
+      ],
+      pitch: ['Website', 'SEO', 'Social media & posters', 'WhatsApp automation'],
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upload and assign leads</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E9E6}
+a{color:#0E0E10;text-decoration:none}a:hover{color:#2E3CFF}
+.pill{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;background:#FFFFFF;font-size:15px;white-space:nowrap}
+th{font-size:12px;font-weight:500;color:#6A6A72;text-align:left;padding:10px 14px;white-space:nowrap}
+td{padding:12px 14px;border-top:1px solid #EFEFEC;font-size:14px;vertical-align:middle}
+</style>
+</helmet>
+<div style="min-height: 1000px; box-sizing: border-box; padding: 20px; font-family: Outfit, system-ui, sans-serif; color: #0E0E10">
+  <div style="background: #F4F4F2; border-radius: 32px; padding: 22px; display: flex; flex-direction: column; gap: 18px; max-width: 1400px; margin: 0 auto">
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+      <img src="../assets/codifykit-icon-black.svg" alt="Codifykit" style="width: 40px; height: 40px; margin-right: 8px">
+      <span style="font-size: 28px; font-weight: 400; margin-right: 14px">Sales</span>
+      <a href="NDashboard.dc.html" class="pill">Dashboard</a>
+      <a href="#" class="pill" style="background: #2E3CFF; color: #FFFFFF">Leads &amp; upload</a>
+      <a href="NExec.dc.html" class="pill">Team</a>
+      <a href="#" class="pill">Targets</a>
+      <a href="#" class="pill">Reports</a>
+      <span style="flex: 1"></span>
+      <span style="width: 44px; height: 44px; border-radius: 50%; background: #0E0E10; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">HN</span>
+    </nav>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <section style="border-radius: 26px; padding: 22px; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(60% 120% at 0% 0%, #B9BEFF 0%, rgba(185,190,255,0) 70%), radial-gradient(50% 120% at 100% 100%, #DCDDFB 0%, rgba(220,221,251,0) 70%), #EEF0FF">
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+            <span style="width: 56px; height: 56px; border-radius: 18px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+            <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px">
+              <h1 style="margin: 0; font-size: 26px; font-weight: 500; letter-spacing: -0.01em">export-sample.csv</h1>
+              <span style="font-size: 14px; color: #34343E">14 leads · Codifykit export format · all 17 columns matched</span>
+            </div>
+            <button type="button" style="height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 14px">Replace file</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{summary}}" as="s" hint-placeholder-count="6">
+              <span style="height: 34px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</span>
+            </sc-for>
+          </div>
+          <span style="font-size: 13px; color: #34343E">Also read when present: Instagram · Facebook · WhatsApp number · Google Maps link · Niche</span>
+        </section>
+
+        <section aria-label="Preview" style="background: #FFFFFF; border-radius: 26px; padding: 8px 6px 6px">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; flex-wrap: wrap; gap: 8px">
+            <h2 style="margin: 0; font-size: 19px; font-weight: 500">Preview · highest score first</h2>
+            <span style="font-size: 13px; color: #6A6A72">Problems, pitch &amp; opening line go to the app as a call script</span>
+          </div>
+          <div style="overflow-x: auto">
+            <table style="width: 100%; border-collapse: collapse; min-width: 760px">
+              <thead><tr><th>Score</th><th>Business</th><th>Phone</th><th>Top problems</th><th>Status</th><th>Follow-up</th></tr></thead>
+              <tbody>
+                <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+                  <tr>
+                    <td><span style="display: inline-flex; width: 44px; height: 32px; align-items: center; justify-content: center; border-radius: 999px; font-weight: 600; font-size: 13px; background: {{r.sBg}}; color: {{r.sFg}}">{{r.score}}</span></td>
+                    <td><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">{{r.name}}</span><span style="font-size: 12px; color: #6A6A72">{{r.cat}}</span></div></td>
+                    <td style="white-space: nowrap"><div style="display: flex; flex-direction: column; gap: 2px"><span>{{r.phone}}</span><span style="font-size: 12px; color: #6A6A72">{{r.ptype}}</span></div></td>
+                    <td style="font-size: 13px; color: #34343E; max-width: 240px">{{r.problems}}</td>
+                    <td><span style="display: inline-block; white-space: nowrap; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 500; background: {{r.stBg}}; color: {{r.stFg}}">{{r.status}}</span></td>
+                    <td style="white-space: nowrap; color: #34343E">{{r.fu}}</td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <aside aria-label="Assign" style="flex: 1 1 320px; background: #FFFFFF; border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6A6A72">Step 2 of 2</span><h2 style="margin: 0; font-size: 22px; font-weight: 500">Assign 10 open leads</h2></div>
+        <div role="radiogroup" aria-label="How to assign" style="display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+            <button type="button" role="radio" aria-checked="{{m.checked}}" onClick="{{m.pick}}" style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; background: {{m.bg}}; color: {{m.fg}}"><span style="width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; border: 2px solid {{m.ring}}; background: {{m.dot}}"></span>{{m.label}}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <sc-for list="{{execs}}" as="e" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 8px 4px">
+              <span style="width: 36px; height: 36px; border-radius: 50%; background: {{e.bg}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">{{e.ini}}</span>
+              <span style="flex: 1; font-size: 15px">{{e.name}}</span>
+              <span style="font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #F1F1EE">+{{e.n}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 20px; background: #F4F4F2">
+          <sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+            <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4"><input type="checkbox" checked style="accent-color: #0E0E10; margin-top: 2px">{{o}}</label>
+          </sc-for>
+        </div>
+        <button type="button" style="height: 56px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #4A57FF 0%, #2E3CFF 100%); color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 500; box-shadow: 0 10px 24px rgba(46,60,255,.32)">Assign &amp; notify</button>
+      </aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 0 }; }
+  renderVals() {
+    const st = { New: ['#F1F1EE', '#34343E'], 'Call back': ['#FFEBCF', '#7A4A00'], 'No answer': ['#FFEBCF', '#7A4A00'], Interested: ['#E8EAFF', '#2430D9'], 'Meeting set': ['#DDF7E8', '#0F6B37'], Won: ['#8BEFA9', '#0B4A26'], 'Not interested': ['#FFE0DC', '#A1261C'] };
+    const sc = (n) => n >= 70 ? ['#0E0E10', '#FFFFFF'] : n >= 40 ? ['#DCDDFB', '#1A2390'] : ['#F1F1EE', '#34343E'];
+    const raw = [
+      [78, 'Pearl Dental Care', 'Dentist · Kakkanad', '+91 90000 00002', 'Mobile', 'Outdated website, weak Instagram, no HTTPS', 'Call back', '22 Nov'],
+      [51, 'Crown & Care Dental', 'Dental clinic · Thrikkakara', '+91 90000 00012', 'Mobile', 'No Instagram, not mobile-friendly', 'New', '—'],
+      [50, 'Pristine Dental Studio', 'Cosmetic dentist · Infopark', '+91 90000 00014', 'Mobile', 'No website, recently opened', 'New', '—'],
+      [47, 'Kochi Dental Hub', 'Dental clinic · Edachira', '+91 90000 00006', 'Mobile', 'No website, no Instagram', 'No answer', '23 Nov'],
+      [35, 'Infopark Dental Clinic', 'Dental clinic · Infopark', '+91 90000 00003', 'Mobile', 'No website', 'Interested', '23 Nov'],
+      [22, 'Metro Dental Clinic', 'Dentist · Palarivattom', '+91 484 000 0010', 'Landline · no WhatsApp', 'Only 19 Google reviews', 'Not interested', '—'],
+      [0, 'Smile Line Orthodontics', 'Orthodontist · Kakkanad', '+91 90000 00005', 'Mobile', 'Already strong online', 'Meeting set', '24 Nov'],
+    ];
+    const m = this.state.mode;
+    return {
+      summary: [
+        { label: '6 new', bg: '#FFFFFF', fg: '#0E0E10' }, { label: '2 call back', bg: '#FFEBCF', fg: '#7A4A00' },
+        { label: '2 interested', bg: '#E8EAFF', fg: '#2430D9' }, { label: '3 won', bg: '#8BEFA9', fg: '#0B4A26' },
+        { label: '1 not interested', bg: '#FFE0DC', fg: '#A1261C' }, { label: '2 landlines', bg: '#FFFFFF', fg: '#34343E' },
+      ],
+      rows: raw.map((r) => ({ score: r[0], sBg: sc(r[0])[0], sFg: sc(r[0])[1], name: r[1], cat: r[2], phone: r[3], ptype: r[4], problems: r[5], status: r[6], stBg: st[r[6]][0], stFg: st[r[6]][1], fu: r[7] })),
+      modes: ['Split evenly, best score first', 'Pick executives by hand', 'By area or category'].map((label, i) => ({
+        label, checked: m === i ? 'true' : 'false', bg: m === i ? '#0E0E10' : '#F4F4F2', fg: m === i ? '#FFFFFF' : '#0E0E10',
+        ring: m === i ? '#FFFFFF' : '#A3A3AB', dot: m === i ? '#B9BEFF' : 'transparent', pick: () => this.setState({ mode: i }),
+      })),
+      execs: [{ ini: 'PS', name: 'Priya S.', n: 4, bg: '#E8EAFF' }, { ini: 'RK', name: 'Rahul K.', n: 3, bg: '#DDF7E8' }, { ini: 'VJ', name: 'Vikram J.', n: 3, bg: '#FFEBCF' }],
+      opts: ['Keep statuses, follow-ups & attempts from the file', 'Skip Won & Not interested (4)', 'Put each executive’s name in the opening line & WhatsApp text', 'Send push notification now'],
+    };
+  }
+}
+</script>
+</body>
+</html>
