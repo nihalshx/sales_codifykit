@@ -825,3 +825,63 @@ dialog.modal.wide {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Export to PDF (browser print) */
+@media print {
+  body {
+    background: #fff;
+  }
+  .frame {
+    padding: 0;
+  }
+  .shell {
+    background: #fff;
+    padding: 0;
+  }
+  nav,
+  header,
+  .toasts,
+  aside,
+  .tool,
+  button {
+    display: none !important;
+  }
+  .panel,
+  .well {
+    break-inside: avoid;
+  }
+}
+
+/* Dashboard header (live bar) */
+.live-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.livebar {
+  flex: 1 1 auto;
+}
+@media (max-width: 640px) {
+  .live-header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .livebar {
+    order: 3;
+    flex-basis: 100%;
+    height: 52px !important;
+    padding-left: 14px !important;
+    gap: 8px !important;
+  }
+  .live-date {
+    display: none;
+  }
+  .live-text {
+    font-size: 11px !important;
+  }
+}
+@media (max-width: 640px) {
+  .bars {
+    gap: 4px;
+  }
+}

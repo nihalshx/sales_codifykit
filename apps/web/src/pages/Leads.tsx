@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { color, displayPhone, fmtRelativeDay, fmtShortDate, type LeadStatus } from '@ck/shared';
 import { post, errorMessage } from '../api/client';
@@ -31,7 +31,8 @@ function useDebounced<T>(v: T, ms = 300): T {
 export default function Leads() {
   const [stage, setStage] = useState('all');
   const [q, setQ] = useState('');
-  const [assignee, setAssignee] = useState('');
+  const [params] = useSearchParams();
+  const [assignee, setAssignee] = useState(params.get('assignee') ?? '');
   const [area, setArea] = useState('');
   const [category, setCategory] = useState('');
   const [sort, setSort] = useState<'score' | 'recent' | 'name'>('score');

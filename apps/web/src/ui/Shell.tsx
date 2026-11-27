@@ -187,8 +187,8 @@ function LiveBar() {
   const fill = Math.max(18, Math.min(100, pct));
   return (
     <div
+      className="livebar"
       style={{
-        flex: '1 1 420px',
         display: 'flex',
         alignItems: 'center',
         gap: 12,
@@ -199,8 +199,11 @@ function LiveBar() {
         minWidth: 0,
       }}
     >
-      <span style={{ fontSize: 16, fontWeight: 500, whiteSpace: 'nowrap' }}>Live now</span>
+      <span className="live-title" style={{ fontSize: 16, fontWeight: 500, whiteSpace: 'nowrap' }}>
+        Live now
+      </span>
       <span
+        className="live-date"
         style={{
           fontSize: 13,
           padding: '6px 12px',
@@ -264,6 +267,7 @@ function LiveBar() {
             </span>
           ))}
           <span
+            className="live-text"
             style={{
               fontSize: 12,
               fontWeight: 600,
@@ -350,11 +354,13 @@ export function AppShell({
       </a>
       <div className="shell">
         {live && (
-          <header className="row wrap" style={{ gap: 14 }}>
+          <header className="live-header">
             <img src="/codifykit-icon-black.svg" alt="Codifykit" style={{ width: 40, height: 40 }} />
             <LiveBar />
-            <Bell />
-            <UserMenu />
+            <div className="row" style={{ gap: 14 }}>
+              <Bell />
+              <UserMenu />
+            </div>
           </header>
         )}
         <nav aria-label="Main" className="row wrap" style={{ gap: 8 }}>
