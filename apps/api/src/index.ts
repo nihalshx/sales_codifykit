@@ -9,6 +9,8 @@ import users from './routes/users';
 import teams from './routes/teams';
 import settings, { auditRoutes } from './routes/settings';
 import notifications from './routes/notifications';
+import leads from './routes/leads';
+import imports from './routes/imports';
 import { runCron } from './cron';
 
 const app = new Hono<AppEnv>().basePath('/api');
@@ -34,6 +36,8 @@ app.route('/teams', teams);
 app.route('/settings', settings);
 app.route('/audit', auditRoutes);
 app.route('/notifications', notifications);
+app.route('/leads', leads);
+app.route('/imports', imports);
 
 export { app };
 

@@ -819,3 +819,9 @@ dialog.modal.wide {
     padding: 8px 6px 24px;
   }
 }
+.clamp2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
