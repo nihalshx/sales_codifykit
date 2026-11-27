@@ -6,7 +6,10 @@ import { applyImportOptions, parseLeadRecords, planEven, type ImportRow } from '
 import { loginApp, loginWeb, seed } from './helpers';
 
 function parsed() {
-  const p = Papa.parse<Record<string, string>>(csv.replace(/^\uFEFF/, ''), { header: true, skipEmptyLines: true });
+  const p = Papa.parse<Record<string, string>>(csv.replace(/^\uFEFF/, ''), {
+    header: true,
+    skipEmptyLines: true,
+  });
   return parseLeadRecords(p.data, p.meta.fields ?? []);
 }
 
