@@ -1,0 +1,59 @@
+import type { ConfigContext, ExpoConfig } from 'expo/config';
+
+// EXPO_PUBLIC_API_URL: the website origin that serves /api, e.g. https://codifykit-sales.pages.dev
+// EXPO_PUBLIC_EAS_PROJECT_ID: optional, needed for Expo push notifications on Android
+export default ({ config }: ConfigContext): ExpoConfig => ({
+  ...config,
+  name: 'Codifykit Sales',
+  slug: 'codifykit-sales',
+  scheme: 'codifykitsales',
+  version: '1.0.0',
+  orientation: 'portrait',
+  icon: './assets/icon.png',
+  userInterfaceStyle: 'light',
+  backgroundColor: '#F4F4F2',
+  android: {
+    package: 'com.codifykit.sales',
+    versionCode: 1,
+    adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#FFFFFF' },
+    permissions: [
+      'android.permission.READ_CALL_LOG',
+      'android.permission.READ_PHONE_STATE',
+      'android.permission.CALL_PHONE',
+      'android.permission.POST_NOTIFICATIONS',
+      'android.permission.RECEIVE_BOOT_COMPLETED',
+    ],
+    blockedPermissions: ['android.permission.RECORD_AUDIO', 'android.permission.ACCESS_FINE_LOCATION'],
+    allowBackup: false,
+  },
+  web: {
+    bundler: 'metro',
+    output: 'single',
+    name: 'Codifykit Sales',
+    shortName: 'Sales',
+    lang: 'en',
+    themeColor: '#F4F4F2',
+    backgroundColor: '#F4F4F2',
+    favicon: './assets/favicon.png',
+  },
+  experiments: { baseUrl: '/m', typedRoutes: false },
+  plugins: [
+    'expo-router',
+    [
+      'expo-splash-screen',
+      { image: './assets/splash-icon.png', imageWidth: 150, backgroundColor: '#FFFFFF' },
+    ],
+    'expo-secure-store',
+    'expo-font',
+    ['expo-notifications', { color: '#2E3CFF' }],
+    'expo-background-task',
+    ['expo-build-properties', { android: { usesCleartextTraffic: false } }],
+  ],
+  extra: {
+    apiUrl: process.env.EXPO_PUBLIC_API_URL ?? '',
+    eas: process.env.EXPO_PUBLIC_EAS_PROJECT_ID
+      ? { projectId: process.env.EXPO_PUBLIC_EAS_PROJECT_ID }
+      : undefined,
+    githubRepo: 'nihalshx/sales_codifykit',
+  },
+});

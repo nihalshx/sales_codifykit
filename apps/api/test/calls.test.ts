@@ -326,3 +326,23 @@ describe('follow-ups', () => {
     expect((await priya.json('GET', '/follow-ups')).body.missed).toHaveLength(0);
   });
 });
+
+describe('my stats', () => {
+  it('counts calls, results, rank and lead numbers', async () => {
+    const { leads, priya } = await setup();
+    const a = await priya.json('POST', '/calls/start', { leadId: leads[0]!.id });
+    await age(a.body.callId, 400);
+    await priya.json('POST', `/calls/${a.body.callId}/complete`, {
+      durationSec: 300,
+      source: 'android_calllog',
+      outcome: 'won',
+      notes: 'Signed the website package today',
+    });
+    const s = await priya.json('GET', '/stats/me?range=week');
+    expect(s.body.days).toHaveLength(7);
+    expect(s.body.totals).toMatchObject({ calls: 1, connected: 1, won: 1, talkSecVerified: 300 });
+    expect(s.body.rank).toBe(1);
+    const nums = await priya.json('GET', '/leads/numbers');
+    expect(nums.body.numbers).toHaveLength(4);
+  });
+});

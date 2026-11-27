@@ -178,6 +178,18 @@ leads.get('/counts', async (c) => {
   return c.json(res);
 });
 
+/** Executives: phone numbers of their assigned leads, so the Android app can match its call log. */
+leads.get('/numbers', async (c) => {
+  const me = c.get('user');
+  if (me.role !== 'exec') throw forbidden();
+  const rows = await all<{ phone_e164: string }>(
+    c.env.DB,
+    'SELECT phone_e164 FROM leads WHERE assigned_to = ? LIMIT 5000',
+    me.id,
+  );
+  return c.json({ numbers: rows.map((r) => r.phone_e164) });
+});
+
 leads.get('/facets', requireRole('admin', 'head'), async (c) => {
   const me = c.get('user');
   const s = leadScope(me);

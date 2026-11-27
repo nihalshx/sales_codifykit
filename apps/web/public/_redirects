@@ -1,0 +1,12 @@
+# The iPhone web app is a single-page app under /m
+/m /m/ 301
+/m/login /m/index.html 200
+/m/today /m/index.html 200
+/m/leads /m/index.html 200
+/m/follow-ups /m/index.html 200
+/m/stats /m/index.html 200
+/m/consent /m/index.html 200
+/m/change-password /m/index.html 200
+/m/install /m/index.html 200
+/m/lead/* /m/index.html 200
+/m/call/* /m/index.html 200
