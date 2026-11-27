@@ -179,3 +179,39 @@ export async function loginApp(
   const body = (await r.json()) as any;
   return { res: r, body, client: client({ token: body.token }) };
 }
+
+let phoneSeq = 1000;
+/** Creates simple leads for the head's team, assigned to the given executives (round-robin). */
+export async function makeLeads(head: Client, execIds: string[], n = 3) {
+  const rows = Array.from({ length: n }, (_, i) => {
+    const num = `+9198${String(phoneSeq++).padStart(8, '0')}`;
+    return {
+      businessName: `Test Clinic ${i + 1}`,
+      category: 'Dentist',
+      area: 'Kakkanad',
+      phoneRaw: num,
+      phoneE164: num,
+      phoneType: 'Mobile',
+      score: 90 - i,
+      problems: ['No website'],
+      services: ['Website'],
+      openingLine: "Hi, I'm {{exec_first_name}} from Codifykit.",
+      status: 'new',
+      attempts: 0,
+      assignTo: execIds[i % execIds.length],
+    };
+  });
+  const r = await head.json('POST', '/imports', {
+    fileName: 't.csv',
+    final: true,
+    options: { keepStatuses: true, skipClosed: false, personalise: true, notify: false, mode: 'even' },
+    rows,
+  });
+  if (r.status !== 200) throw new Error(JSON.stringify(r.body));
+  const list = await head.json('GET', '/leads?limit=100&sort=score');
+  return list.body.items.filter((l: any) => rows.some((x) => x.phoneE164 === l.phoneE164)) as Array<{
+    id: string;
+    phoneE164: string;
+    assignedTo: string;
+  }>;
+}

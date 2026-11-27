@@ -264,7 +264,7 @@ export const leadListQuerySchema = z.object({
   status: z.string().max(200).optional(),
   assignee: z.string().max(40).optional(),
   teamId: idSchema.optional(),
-  q: z.string().trim().max(100).optional(),
+  q: z.string().trim().max(40).optional(),
   area: z.string().max(200).optional(),
   category: z.string().max(200).optional(),
   minScore: z.coerce.number().int().min(0).max(100).optional(),

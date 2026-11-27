@@ -11,6 +11,8 @@ import settings, { auditRoutes } from './routes/settings';
 import notifications from './routes/notifications';
 import leads from './routes/leads';
 import imports from './routes/imports';
+import calls from './routes/calls';
+import followups from './routes/followups';
 import { runCron } from './cron';
 
 const app = new Hono<AppEnv>().basePath('/api');
@@ -38,6 +40,8 @@ app.route('/audit', auditRoutes);
 app.route('/notifications', notifications);
 app.route('/leads', leads);
 app.route('/imports', imports);
+app.route('/calls', calls);
+app.route('/follow-ups', followups);
 
 export { app };
 
