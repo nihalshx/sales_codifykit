@@ -1,0 +1,10 @@
+{
+  // Cloudflare Pages project for the admin/head website and the iPhone web app (/m).
+  // /api/* is forwarded to the API Worker through a service binding, so the site and the
+  // API share one origin (needed for the SameSite=Strict session cookie).
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "codifykit-sales",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-11-01",
+  "services": [{ "binding": "API", "service": "codifykit-sales-api" }],
+}

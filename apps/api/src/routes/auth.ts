@@ -315,6 +315,16 @@ auth.post('/totp/setup', requireAuth({ allowIncomplete: true }), async (c) => {
   const u = c.get('user');
   if (u.role === 'exec') throw forbidden();
   if (u.totpEnabled) throw badRequest('totp_exists', 'Two-step sign-in is already on.');
+  // Re-use a pending secret so a reload (or a second tab) shows the same QR code.
+  const pending = await first<{ totp_pending: string | null }>(
+    c.env.DB,
+    'SELECT totp_pending FROM users WHERE id = ?',
+    u.id,
+  );
+  if (pending?.totp_pending && c.req.query('fresh') !== '1') {
+    const existing = await decryptSecret(pending.totp_pending, c.env.DATA_KEY, isProd(c.env));
+    return c.json({ secret: existing, otpauthUrl: otpauthUrl(existing, u.username) });
+  }
   const secret = base32Encode(randomBytes(20));
   await run(
     c.env.DB,

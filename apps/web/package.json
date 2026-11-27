@@ -1,0 +1,36 @@
+{
+  "name": "@ck/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "e2e": "playwright test --trace off",
+    "deploy": "vite build && wrangler pages deploy dist --project-name codifykit-sales"
+  },
+  "dependencies": {
+    "@ck/shared": "workspace:*",
+    "@fontsource/outfit": "^5.3.0",
+    "@tanstack/react-query": "^5.108.4",
+    "papaparse": "^5.5.3",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router": "^7.18.7",
+    "read-excel-file": "^9.3.20"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/papaparse": "^5.3.16",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.124.0"
+  }
+}
