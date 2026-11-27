@@ -537,6 +537,7 @@ a.pill[aria-current='page'],
 /* Tables */
 .table-wrap {
   overflow-x: auto;
+  position: relative; /* keeps absolutely positioned (sr-only) children inside the scroller */
 }
 table.data {
   width: 100%;

@@ -53,7 +53,7 @@ auditRoutes.get('/', async (c) => {
     c,
     z.object({
       cursor: z.string().max(40).optional(),
-      action: z.string().max(60).optional(),
+      action: z.string().max(40).optional(),
       actorId: z.string().max(40).optional(),
       limit: z.coerce.number().int().min(1).max(200).default(50),
     }),

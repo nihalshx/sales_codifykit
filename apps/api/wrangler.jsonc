@@ -4,6 +4,9 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
+  // The API is only reachable through the website (Pages → service binding), never on *.workers.dev.
+  "workers_dev": false,
+  "preview_urls": false,
   // Free plan only: D1 + Cron Triggers. Never add R2.
   "d1_databases": [
     {

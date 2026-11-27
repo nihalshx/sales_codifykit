@@ -17,6 +17,7 @@ import { requireAuth, requireRole } from '../middleware/auth';
 import { query } from '../lib/http';
 import { all, parseJson, stmt } from '../lib/db';
 import { badRequest } from '../lib/errors';
+import { rateLimit } from '../lib/ratelimit';
 
 const reports = new Hono<AppEnv>();
 reports.use('*', requireAuth(), requireRole('admin', 'head'));
@@ -206,6 +207,7 @@ reports.get('/export.csv', async (c) => {
   const qp = query(c, reportQuerySchema.extend({ type: z.enum(['calls', 'summary']).default('calls') }));
   range(qp.from, qp.to);
   const { me, f, p } = scope(c, qp.teamId);
+  await rateLimit(c.env.DB, `export:${me.id}`, 30, 10 * 60);
   let lines: string[];
   if (qp.type === 'summary') {
     const rows = await all<Record<string, unknown>>(

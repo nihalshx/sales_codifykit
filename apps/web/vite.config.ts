@@ -17,15 +17,17 @@ function tokensCss(): Plugin {
   };
 }
 
+const API = `http://127.0.0.1:${process.env.API_PORT ?? '8787'}`;
+
 export default defineConfig({
   plugins: [react(), tokensCss()],
   server: {
     port: 5173,
-    proxy: { '/api': { target: 'http://127.0.0.1:8787', changeOrigin: false, xfwd: true } },
+    proxy: { '/api': { target: API, changeOrigin: false, xfwd: true } },
   },
   preview: {
     port: 4173,
-    proxy: { '/api': { target: 'http://127.0.0.1:8787', changeOrigin: false, xfwd: true } },
+    proxy: { '/api': { target: API, changeOrigin: false, xfwd: true } },
   },
   build: { target: 'es2022', sourcemap: false, assetsInlineLimit: 0 },
 });

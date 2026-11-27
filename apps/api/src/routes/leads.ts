@@ -27,6 +27,7 @@ import { badRequest, conflict, forbidden } from '../lib/errors';
 import { ulid, nowIso } from '../lib/ids';
 import { auditStmt } from '../lib/audit';
 import { leadScope, render, scopedLead, toListItem, type LeadDb } from '../lib/leads';
+import { rateLimit } from '../lib/ratelimit';
 import { background, notificationStmt, pushNotifications, type NewNotification } from '../lib/notify';
 
 const leads = new Hono<AppEnv>();
@@ -378,6 +379,7 @@ async function loadAssignable(db: D1Database, me: AppEnv['Variables']['user'], i
 leads.post('/assign', requireRole('admin', 'head'), async (c) => {
   const me = c.get('user');
   const db = c.env.DB;
+  await rateLimit(db, `assign:${me.id}`, 120, 10 * 60);
   const input = await body(c, assignSchema);
   const rows = await loadAssignable(db, me, input.leadIds);
   if (rows.length !== new Set(input.leadIds).size)

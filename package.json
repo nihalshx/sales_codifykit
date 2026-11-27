@@ -15,8 +15,8 @@
     "db:migrate:local": "pnpm --filter @ck/api db:migrate:local",
     "db:migrate:remote": "pnpm --filter @ck/api db:migrate:remote",
     "seed:admin": "pnpm --filter @ck/api seed:admin",
-    "deploy:api": "pnpm --filter @ck/api deploy",
-    "deploy:web": "pnpm --filter @ck/web deploy",
+    "deploy:api": "pnpm --filter @ck/api run deploy",
+    "deploy:web": "pnpm --filter @ck/web run deploy",
     "build:apk": "pnpm --filter @ck/mobile build:apk"
   },
   "devDependencies": {

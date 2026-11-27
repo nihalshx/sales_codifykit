@@ -99,7 +99,7 @@ export async function loadSession(c: Context<AppEnv>): Promise<AuthUser | null> 
       ),
     );
   }
-  if (!row.last_seen_at || now - Date.parse(row.last_seen_at) > 120_000) {
+  if (!row.last_seen_at || now - Date.parse(row.last_seen_at) > 10 * 60_000) {
     writes.push(
       stmt(c.env.DB, 'UPDATE users SET last_seen_at = ? WHERE id = ?', new Date(now).toISOString(), row.id),
     );

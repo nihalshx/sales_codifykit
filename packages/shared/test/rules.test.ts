@@ -93,3 +93,15 @@ describe('targets', () => {
     expect(estimatePwaDuration(0, 10 * 3600_000)).toBe(7200);
   });
 });
+
+describe('push subscriptions', () => {
+  it('only accepts real browser push services', async () => {
+    const { isPushServiceUrl } = await import('../src/schemas');
+    expect(isPushServiceUrl('https://web.push.apple.com/QGuQyavXutnMH')).toBe(true);
+    expect(isPushServiceUrl('https://fcm.googleapis.com/fcm/send/abc')).toBe(true);
+    expect(isPushServiceUrl('https://updates.push.services.mozilla.com/wpush/v2/x')).toBe(true);
+    expect(isPushServiceUrl('https://evil.example/collect')).toBe(false);
+    expect(isPushServiceUrl('http://web.push.apple.com/x')).toBe(false);
+    expect(isPushServiceUrl('https://push.apple.com.evil.example/x')).toBe(false);
+  });
+});

@@ -11,6 +11,7 @@ import { hashPassword, tempPassword } from '../lib/crypto';
 import { ulid, nowIso } from '../lib/ids';
 import { auditStmt } from '../lib/audit';
 import { revokeUserSessionsStmt } from '../lib/session';
+import { rateLimit } from '../lib/ratelimit';
 
 export function toUserRow(u: UserDb): UserRow {
   return {
@@ -38,7 +39,7 @@ users.use('*', requireAuth(), requireRole('admin', 'head'));
 const listQuery = z.object({
   role: z.enum(['admin', 'head', 'exec']).optional(),
   teamId: z.string().max(40).optional(),
-  q: z.string().trim().max(60).optional(),
+  q: z.string().trim().max(40).optional(),
   includeInactive: z.enum(['0', '1']).optional(),
   offset: z.coerce.number().int().min(0).default(0),
   limit: z.coerce.number().int().min(1).max(500).default(200),
@@ -84,8 +85,9 @@ users.get('/:id', async (c) => {
 
 users.post('/', async (c) => {
   const me = c.get('user');
-  const input = await body(c, createUserSchema);
   const db = c.env.DB;
+  await rateLimit(db, `usercreate:${me.id}`, 60, 60 * 60);
+  const input = await body(c, createUserSchema);
   let teamId = input.teamId ?? null;
   if (me.role === 'head') {
     if (input.role !== 'exec') throw forbidden('Heads can only add executives.');
@@ -239,6 +241,7 @@ async function managed(
 users.post('/:id/reset-password', async (c) => {
   const { me, target } = await managed(c, c.req.param('id'));
   const db = c.env.DB;
+  await rateLimit(db, `pwreset:${me.id}`, 30, 60 * 60);
   const temp = tempPassword();
   const h = await hashPassword(temp);
   await db.batch([

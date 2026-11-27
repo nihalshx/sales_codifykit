@@ -243,12 +243,28 @@ export const DEFAULT_SETTINGS: Omit<Settings, 'orgName'> = {
   summaryEmails: [],
 };
 
+/** Web Push subscriptions must point at a real browser push service (no arbitrary URLs). */
+const PUSH_HOSTS = [
+  /\.push\.apple\.com$/,
+  /^fcm\.googleapis\.com$/,
+  /\.push\.services\.mozilla\.com$/,
+  /\.notify\.windows\.com$/,
+];
+export function isPushServiceUrl(u: string): boolean {
+  try {
+    const url = new URL(u);
+    return url.protocol === 'https:' && PUSH_HOSTS.some((h) => h.test(url.hostname));
+  } catch {
+    return false;
+  }
+}
+
 export const pushTokenSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('expo'), token: z.string().regex(/^Expo(nent)?PushToken\[.+\]$/) }),
   z.object({
     kind: z.literal('webpush'),
     subscription: z.object({
-      endpoint: z.url().refine((u) => u.startsWith('https://'), 'Must be https'),
+      endpoint: z.url().refine(isPushServiceUrl, 'Unknown push service'),
       keys: z.object({ p256dh: z.string().min(20).max(200), auth: z.string().min(8).max(100) }),
     }),
   }),

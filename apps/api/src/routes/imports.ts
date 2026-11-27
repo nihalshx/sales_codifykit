@@ -16,6 +16,7 @@ import { all, chunk, first, stmt } from '../lib/db';
 import { badRequest, forbidden, notFound } from '../lib/errors';
 import { ulid, nowIso } from '../lib/ids';
 import { auditStmt } from '../lib/audit';
+import { rateLimit } from '../lib/ratelimit';
 import { background, notificationStmt, pushNotifications, type NewNotification } from '../lib/notify';
 
 const imports = new Hono<AppEnv>();
@@ -49,6 +50,7 @@ const FU_KIND: Partial<Record<LeadStatus, FollowUpKind>> = {
 imports.post('/', async (c) => {
   const me = c.get('user');
   const db = c.env.DB;
+  await rateLimit(db, `import:${me.id}`, 120, 10 * 60);
   const input = await body(c, importChunkSchema);
   const now = nowIso();
 
