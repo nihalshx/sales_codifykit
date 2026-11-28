@@ -10,3 +10,8 @@
 /m/install /m/index.html 200
 /m/lead/* /m/index.html 200
 /m/call/* /m/index.html 200
+
+# Public page to install the app (Android download + iPhone Home Screen)
+/get /get/ 301
+/download /get/ 301
+/install /get/ 301

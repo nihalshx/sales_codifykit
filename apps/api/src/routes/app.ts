@@ -3,7 +3,7 @@ import type { AppEnv } from '../env';
 
 const appRoutes = new Hono<AppEnv>();
 
-/** Latest Android release (GitHub Releases), cached for an hour. Public: no personal data. */
+/** Latest Android release (GitHub Releases), cached. Public: no personal data. */
 appRoutes.get('/version', async (c) => {
   const repo = c.env.GITHUB_REPO;
   if (!repo) return c.json({ version: null, url: null });
@@ -33,7 +33,10 @@ appRoutes.get('/version', async (c) => {
   }
   await cache.put(
     cacheKey,
-    new Response(JSON.stringify(body), { headers: { 'cache-control': 'max-age=3600' } }),
+    // a found release is cached for an hour; "none yet" only for 5 minutes, so a new release shows up quickly
+    new Response(JSON.stringify(body), {
+      headers: { 'cache-control': `max-age=${body.version ? 3600 : 300}` },
+    }),
   );
   return c.json(body);
 });
