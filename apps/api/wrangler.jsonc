@@ -23,7 +23,7 @@
   "vars": {
     "ENVIRONMENT": "production",
     // public repository with the APK releases (the app's "Update available" check)
-    "GITHUB_REPO": "nihalshx/sales_codifykit",
+    "GITHUB_REPO": "nihalshx/sales_codifykit_realese",
     "VAPID_SUBJECT": "https://codifykit-sales.pages.dev",
     "VAPID_PUBLIC_KEY": "BLriRSsXoOr4jBqMpl0Y3iDTj9387vS5cRECInXpNRAc4vAcKSWolHWaGnGF-Oh2oMA_e0jp6qVoKgSYCS1cQBI",
     "SUMMARY_FROM_EMAIL": "Codifykit Sales <onboarding@resend.dev>",
