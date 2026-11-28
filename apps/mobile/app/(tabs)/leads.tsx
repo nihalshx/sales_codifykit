@@ -226,7 +226,8 @@ export default function Leads() {
               {
                 flex: 1,
                 height: '100%',
-                fontSize: 15,
+                // 16 px: iPhone Safari zooms the page when an input's text is smaller
+                fontSize: 16,
                 fontFamily: fontFamily[400],
                 color: color.ink,
                 outlineStyle: 'none',

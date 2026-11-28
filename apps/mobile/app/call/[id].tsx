@@ -31,6 +31,7 @@ import { Btn, ErrorText, PrimaryButton } from '../../src/ui/kit';
 import { WhenPicker } from '../../src/ui/WhenPicker';
 import { fontFamily } from '../../src/ui/theme';
 import { useToast } from '../../src/ui/Toast';
+import { success, warn } from '../../src/ui/haptics';
 
 type Choice = 'interested' | 'call_back' | 'not_interested' | 'not_picked' | 'wrong_number' | 'deal';
 const OPTIONS: Array<[Choice, string, string]> = [
@@ -143,12 +144,16 @@ export default function CallOutcome() {
       followUpAt,
     };
     const check = validateOutcome(input);
-    if (!check.ok) return setError(check.message);
+    if (!check.ok) {
+      warn();
+      return setError(check.message);
+    }
     setBusy(true);
     const body = { ...input, source, deviceCallId };
     try {
       const r = await post<CallCompleteResponse>(`/calls/${id}/complete`, body);
       await clearActiveCall();
+      success();
       if (r.flagged) toast('Saved. Lots of very short calls today — your head may check these.', 'info');
       else toast('Saved', 'ok');
       await qc.invalidateQueries();
@@ -385,7 +390,8 @@ export default function CallOutcome() {
                 borderRadius: 22,
                 paddingVertical: 14,
                 paddingHorizontal: 16,
-                fontSize: 15,
+                // 16 px: iPhone Safari zooms the page when an input's text is smaller
+                fontSize: 16,
                 fontFamily: fontFamily[400],
                 color: color.ink,
                 backgroundColor: color.surface,

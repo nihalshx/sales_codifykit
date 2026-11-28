@@ -15,6 +15,7 @@ import { initials, scoreStyle, STATUS_LABEL, STATUS_STYLE, type LeadStatus } fro
 import { color, fontFamily, shadowPrimary } from './theme';
 import { T } from './T';
 import { IconEye } from './icons';
+import { tap } from './haptics';
 
 /** PrimaryButton: pill, blue gradient, white 500 text, primary shadow. */
 export function PrimaryButton({
@@ -46,7 +47,10 @@ export function PrimaryButton({
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: !!disabled || !!busy, busy: !!busy }}
       disabled={disabled || busy}
-      onPress={onPress}
+      onPress={() => {
+        tap();
+        onPress();
+      }}
       style={({ pressed }) => [
         {
           height,
