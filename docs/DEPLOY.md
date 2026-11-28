@@ -2,6 +2,30 @@
 
 Everything here is free. Never turn on R2, never add a payment card, never click "Upgrade".
 
+## Live setup (automatic deploys)
+
+Production is already set up and deploys itself from GitHub:
+
+| Part | Where | How it deploys |
+| --- | --- | --- |
+| API Worker `codifykit-sales-api` (+ 4 cron jobs) | no public URL, reached through the website | **Workers Builds** on every push to the production branch: `cd apps/api && npx wrangler deploy` |
+| Website + iPhone app (`/m`) | `https://codifykit-sales.pages.dev` | **Cloudflare Pages** (Git) on every push: `pnpm --filter @ck/mobile build:web && pnpm --filter @ck/web build` from `apps/web` |
+| Database | D1 `codifykit-sales` (Asia-Pacific) | migrations below |
+| Bot check | Turnstile widget "Codifykit Sales" | site key in `apps/web/.env.production` and `apps/mobile/.env.production` (public) |
+
+The production branch is `claude/relaxed-galileo-eakvjf`. To deploy from `main` instead, change it in
+the dashboard: **Workers & Pages → codifykit-sales-api → Settings → Build** and
+**codifykit-sales → Settings → Builds & deployments**.
+
+Secrets already set on the Worker: `DATA_KEY`, `VAPID_PRIVATE_KEY`, `TURNSTILE_SECRET`. Optional:
+`RESEND_API_KEY` (19:00 email) and `EXPO_ACCESS_TOKEN` (Android push) with `npx wrangler secret put`.
+
+New database migration: add `apps/api/migrations/000N_name.sql`, then run
+`pnpm db:migrate:remote` (or apply it from the Cloudflare dashboard's D1 console) **before** pushing
+code that uses it.
+
+The steps below are the manual route, for a fresh Cloudflare account.
+
 ## 1. Cloudflare account and Wrangler
 
 ```bash
