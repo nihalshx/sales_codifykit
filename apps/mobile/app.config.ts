@@ -60,6 +60,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // Expo project codifykit-sales (not a secret): Android push goes through Expo's free push service
     eas: { projectId: process.env.EXPO_PUBLIC_EAS_PROJECT_ID || EXPO_PROJECT_ID },
     // public repository whose GitHub Releases hold the APK (the code repository can be private)
-    githubRepo: process.env.EXPO_PUBLIC_RELEASES_REPO || 'nihalshx/sales_codifykit_realese',
+    githubRepo: process.env.EXPO_PUBLIC_RELEASES_REPO || 'nihalshx/sales_codifykit_Releases',
   },
 });
