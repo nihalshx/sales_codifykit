@@ -12,8 +12,7 @@
     {
       "binding": "DB",
       "database_name": "codifykit-sales",
-      // Replace with the id printed by `wrangler d1 create codifykit-sales`.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "f218c58c-c016-4e56-8543-103cc9ba7e35",
       "migrations_dir": "migrations",
     },
   ],
@@ -24,8 +23,8 @@
   "vars": {
     "ENVIRONMENT": "production",
     "GITHUB_REPO": "nihalshx/sales_codifykit",
-    "VAPID_SUBJECT": "mailto:admin@codifykit.example",
-    "VAPID_PUBLIC_KEY": "",
+    "VAPID_SUBJECT": "https://codifykit-sales.pages.dev",
+    "VAPID_PUBLIC_KEY": "BLriRSsXoOr4jBqMpl0Y3iDTj9387vS5cRECInXpNRAc4vAcKSWolHWaGnGF-Oh2oMA_e0jp6qVoKgSYCS1cQBI",
     "SUMMARY_FROM_EMAIL": "Codifykit Sales <onboarding@resend.dev>",
   },
   // Secrets (wrangler secret put …): TURNSTILE_SECRET, DATA_KEY, VAPID_PRIVATE_KEY,
