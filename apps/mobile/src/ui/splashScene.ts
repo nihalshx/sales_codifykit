@@ -167,10 +167,13 @@ export interface Face {
  * Projects the solid for time t into px around (cx, cy). Back faces are culled and the rest are
  * sorted far-to-near (painter's algorithm); lit sides are white, everything else ink.
  */
-export function facesAt(t: number, cx: number, cy: number, size = SPLASH.size, lite = false): Face[] {
+export function facesAt(t: number, cx: number, cy: number, size?: number, lite?: boolean): Face[] {
   'worklet';
-  const POLYS = lite ? MARK_POLYS_LITE : MARK_POLYS;
-  const s = keyAt(t, 1) * size;
+  // No defaults in the parameter list: on Android's animation thread a worklet's captured module
+  // values (SPLASH, MARK_POLYS…) only exist inside the body, so `size = SPLASH.size` threw
+  // "Property 'SPLASH' doesn't exist" and closed the app.
+  const POLYS = lite === true ? MARK_POLYS_LITE : MARK_POLYS;
+  const s = keyAt(t, 1) * (size ?? SPLASH.size);
   const rx = (keyAt(t, 2) * Math.PI) / 180;
   const ry = (keyAt(t, 3) * Math.PI) / 180;
   const rz = (keyAt(t, 4) * Math.PI) / 180;
