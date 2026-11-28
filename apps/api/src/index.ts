@@ -32,6 +32,16 @@ app.use(
     },
   }),
 );
+// sign-in and password routes only ever carry a few fields: refuse anything bigger before parsing
+app.use(
+  '/auth/*',
+  bodyLimit({
+    maxSize: 16 * 1024,
+    onError: () => {
+      throw new ApiError(413, 'too_large', 'That request is too big.');
+    },
+  }),
+);
 app.onError((err, c) => errorResponse(c, err));
 app.notFound((c) => c.json({ error: { code: 'not_found', message: 'Not found.' } }, 404));
 

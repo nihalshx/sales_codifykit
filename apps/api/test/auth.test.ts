@@ -223,6 +223,12 @@ describe('login security', () => {
     expect(r2.status).toBe(403);
   });
 
+  it('refuses oversized sign-in requests before reading them', async () => {
+    await seed();
+    const r = await anon().req('POST', '/auth/login', { username: 'admin', password: 'x'.repeat(20 * 1024) });
+    expect(r.status).toBe(413);
+  });
+
   it('only stores a hash of session tokens', async () => {
     const s = await seed();
     const { body } = await loginApp(s.execs.priya.username);
