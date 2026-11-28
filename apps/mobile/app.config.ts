@@ -21,7 +21,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     package: 'com.codifykit.sales',
     versionCode: 2,
     ...(firebaseConfig ? { googleServicesFile: firebaseConfig } : {}),
-    adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#FFFFFF' },
+    // white mark on the brand blue (scripts/make-icons.cjs); monochrome = Android 13+ themed icons
+    adaptiveIcon: {
+      foregroundImage: './assets/adaptive-icon.png',
+      backgroundImage: './assets/adaptive-icon-bg.png',
+      monochromeImage: './assets/adaptive-icon.png',
+      backgroundColor: '#2E3CFF',
+    },
     permissions: [
       'android.permission.READ_CALL_LOG',
       'android.permission.READ_PHONE_STATE',
