@@ -1,7 +1,11 @@
+import { existsSync } from 'node:fs';
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 // EXPO_PUBLIC_API_URL: the website origin that serves /api, e.g. https://codifykit-sales.pages.dev
 // EXPO_PUBLIC_EAS_PROJECT_ID: optional, needed for Expo push notifications on Android
+// google-services.json: the Firebase Android config (project codifykit-sales). Not committed — the
+// APK workflow writes it from the GOOGLE_SERVICES_JSON secret. Push needs it; everything else works without.
+const firebaseConfig = existsSync('google-services.json') ? './google-services.json' : undefined;
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: 'Codifykit Sales',
@@ -15,6 +19,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   android: {
     package: 'com.codifykit.sales',
     versionCode: 1,
+    ...(firebaseConfig ? { googleServicesFile: firebaseConfig } : {}),
     adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#FFFFFF' },
     permissions: [
       'android.permission.READ_CALL_LOG',

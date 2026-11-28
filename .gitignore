@@ -22,3 +22,6 @@ apps/mobile/.expo/
 *.tsbuildinfo
 .env.development.local
 test-results/
+
+# Firebase Android config: comes from the GOOGLE_SERVICES_JSON secret in the APK workflow
+apps/mobile/google-services.json

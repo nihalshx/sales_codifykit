@@ -7,6 +7,8 @@ name: Android APK
 #   Variables: EXPO_PUBLIC_API_URL (e.g. https://codifykit-sales.pages.dev), optional EXPO_PUBLIC_EAS_PROJECT_ID
 #   Secrets:   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
 #   (without the keystore secrets the APK is signed with a throwaway debug key — fine for testing only)
+#   Optional push: secret GOOGLE_SERVICES_JSON (the Firebase Android config file's contents)
+#   plus variable EXPO_PUBLIC_EAS_PROJECT_ID
 
 on:
   workflow_dispatch:
@@ -38,6 +40,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Check the API address is set
         run: test -n "$EXPO_PUBLIC_API_URL" || (echo "Set the EXPO_PUBLIC_API_URL repository variable" && exit 1)
+      - name: Add the Firebase config (push notifications)
+        if: ${{ env.GSJ != '' }}
+        env:
+          GSJ: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        working-directory: apps/mobile
+        run: printf '%s' "$GSJ" > google-services.json
       - name: Generate the native Android project
         working-directory: apps/mobile
         run: npx expo prebuild --platform android --no-install
