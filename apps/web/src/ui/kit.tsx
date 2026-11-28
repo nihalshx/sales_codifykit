@@ -118,6 +118,29 @@ export function Loading({ label = 'Loading…' }: { label?: string }) {
   );
 }
 
+/** Placeholder rows shaped like the list that is loading, so the page doesn't jump when it arrives. */
+export function SkeletonList({
+  rows = 6,
+  height = 56,
+  label = 'Loading',
+}: {
+  rows?: number;
+  height?: number;
+  label?: string;
+}) {
+  return (
+    <div
+      role="status"
+      aria-label={label}
+      style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '4px 0' }}
+    >
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className="skeleton" style={{ height, opacity: 1 - i * (0.6 / rows) }} />
+      ))}
+    </div>
+  );
+}
+
 export function Empty({
   title,
   children,

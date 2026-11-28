@@ -32,6 +32,7 @@ import {
   Modal,
   PillInput,
   SecretReveal,
+  SkeletonList,
 } from '../ui/kit';
 import { Legend, PairBars } from '../ui/charts';
 import { useToast } from '../ui/toast';
@@ -653,7 +654,7 @@ export default function Team() {
             <h2 className="h-section">{teamTitle}</h2>
             <span style={{ fontSize: 13, color: color.muted }}>{list.length} people</span>
           </div>
-          {people.isPending && <Loading />}
+          {people.isPending && <SkeletonList rows={5} height={64} label="Loading people" />}
           {people.error && <ErrorBox error={people.error} onRetry={() => people.refetch()} />}
           {list.map((p) => {
             const st = status(p);

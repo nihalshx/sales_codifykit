@@ -5,7 +5,7 @@ import { color, displayPhone, fmtRelativeDay, fmtShortDate, type LeadStatus } fr
 import { post, errorMessage } from '../api/client';
 import { useFacets, useLeadCounts, useLeads, useUsers, type LeadFilters } from '../api/data';
 import { AppShell } from '../ui/Shell';
-import { ConfirmDialog, Empty, ErrorBox, Loading, ScoreBadge, StatusChip } from '../ui/kit';
+import { ConfirmDialog, Empty, ErrorBox, ScoreBadge, SkeletonList, StatusChip } from '../ui/kit';
 import { IconSearch, IconUpload } from '../ui/icons';
 import { useToast } from '../ui/toast';
 import { LeadModal } from './LeadModal';
@@ -284,7 +284,7 @@ export default function Leads() {
 
         {list.error && <ErrorBox error={list.error} onRetry={() => list.refetch()} />}
         {list.isPending ? (
-          <Loading />
+          <SkeletonList rows={8} label="Loading leads" />
         ) : items.length === 0 ? (
           <Empty
             title={counts.data?.all === 0 ? 'No leads yet' : 'No leads match'}
