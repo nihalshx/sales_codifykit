@@ -14,6 +14,8 @@ export default tseslint.config(
       'apps/mobile/android/**',
       'apps/mobile/ios/**',
       'apps/mobile/.expo/**',
+      'apps/mobile/public/splash.js',
+      'apps/mobile/public/fonts/**',
       '**/worker-configuration.d.ts',
       '**/playwright-report/**',
       '**/test-results/**',

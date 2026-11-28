@@ -9,3 +9,5 @@ apps/mobile/ios/
 **/*.md
 **/worker-configuration.d.ts
 **/dist-web/
+apps/mobile/public/splash.js
+apps/mobile/public/fonts/
