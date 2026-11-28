@@ -7,6 +7,9 @@ coverage/
 .env
 .env.*
 !.env.example
+# public build settings only (Turnstile site key) — never put secrets here
+!apps/web/.env.production
+!apps/mobile/.env.production
 *.log
 .DS_Store
 test-results/
