@@ -1,6 +1,7 @@
 name: Android APK
 
-# Builds the signed release APK. Push a tag like v1.0.1 to publish it on GitHub Releases
+# Builds the signed release APK. To publish: Actions → Android APK → Run workflow → version v1.0.1
+# (or push a tag like v1.0.1). The release is created in RELEASES_REPO, or here if that's not set.
 # (the app's "Update available" check reads the latest release).
 #
 # Repository settings → Secrets and variables → Actions:
@@ -17,6 +18,11 @@ name: Android APK
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Publish as this version (e.g. v1.0.1, must match app.config.ts). Leave empty for a test build.'
+        required: false
+        default: ''
   push:
     tags: ['v*']
 
@@ -32,6 +38,8 @@ jobs:
       EXPO_PUBLIC_EAS_PROJECT_ID: ${{ vars.EXPO_PUBLIC_EAS_PROJECT_ID }}
       EXPO_PUBLIC_RELEASES_REPO: ${{ vars.RELEASES_REPO }}
       EXPO_NO_TELEMETRY: '1'
+      # the release version: a pushed v* tag, or the version typed when starting the run by hand
+      VERSION: ${{ github.ref_type == 'tag' && github.ref_name || inputs.version }}
     steps:
       - name: Free disk space and add swap (native builds need room)
         run: |
@@ -52,6 +60,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Check the API address is set
         run: test -n "$EXPO_PUBLIC_API_URL" || (echo "Set the EXPO_PUBLIC_API_URL repository variable" && exit 1)
+      - name: Check the version matches the app
+        if: ${{ env.VERSION != '' }}
+        run: |
+          grep -q "version: '${VERSION#v}'" apps/mobile/app.config.ts || \
+            (echo "$VERSION does not match version in apps/mobile/app.config.ts" && exit 1)
       - name: Add the Firebase config (push notifications)
         if: ${{ env.GSJ != '' }}
         env:
@@ -93,19 +106,20 @@ jobs:
           rm release.jks
       - name: Name the APK
         run: |
-          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk codifykit-sales-${GITHUB_REF_NAME//\//-}.apk
+          NAME=${VERSION:-${GITHUB_REF_NAME//\//-}}
+          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk "codifykit-sales-$NAME.apk"
           cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk codifykit-sales.apk
       - uses: actions/upload-artifact@v4
         with:
           name: codifykit-sales-apk
           path: codifykit-sales-*.apk
       - name: Publish on GitHub Releases
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: ${{ env.VERSION != '' }}
         env:
           # a separate public repository when RELEASES_REPO is set, otherwise this one
           GH_TOKEN: ${{ vars.RELEASES_REPO && secrets.RELEASES_TOKEN || github.token }}
           TARGET: ${{ vars.RELEASES_REPO || github.repository }}
         run: |
-          gh release create "$GITHUB_REF_NAME" codifykit-sales-v*.apk codifykit-sales.apk \
-            --repo "$TARGET" --title "Codifykit Sales $GITHUB_REF_NAME" \
+          gh release create "$VERSION" "codifykit-sales-$VERSION.apk" codifykit-sales.apk \
+            --repo "$TARGET" --title "Codifykit Sales $VERSION" \
             --notes "Android app for the Codifykit sales team. Install: download codifykit-sales.apk on the phone and open it."
