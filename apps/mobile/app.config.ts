@@ -12,14 +12,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: 'Codifykit Sales',
   slug: 'codifykit-sales',
   scheme: 'codifykitsales',
-  version: '1.0.0',
+  version: '1.0.1',
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'light',
   backgroundColor: '#F4F4F2',
   android: {
     package: 'com.codifykit.sales',
-    versionCode: 1,
+    versionCode: 2,
     ...(firebaseConfig ? { googleServicesFile: firebaseConfig } : {}),
     adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#FFFFFF' },
     permissions: [
