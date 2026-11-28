@@ -123,6 +123,18 @@ GitHub → repository **Settings → Secrets and variables → Actions**:
      Credentials → Android → `com.codifykit.sales` → **FCM V1 service account key** → upload the
      JSON from step 2, then delete it from your computer.
 
+- Keep this repository private and publish the APK from a separate **public** repository (e.g.
+  `codifykit-sales-app`, which can also hold the showcase website):
+  1. Create the public repository (add a README so it isn't empty).
+  2. GitHub → Settings → Developer settings → **Fine-grained tokens** → Generate: Repository access
+     **Only select repositories** → that repository; Permissions → **Contents: Read and write**;
+     expiry 1 year. Save it here as the secret `RELEASES_TOKEN`.
+  3. Add the variable `RELEASES_REPO` = `owner/name` of that repository.
+  4. Set `vars.GITHUB_REPO` in `apps/api/wrangler.jsonc` to the same `owner/name` (the app's
+     "Update available" check reads it) and push.
+  5. Each release then has `codifykit-sales.apk`, so the newest APK is always at
+     `https://github.com/<owner>/<name>/releases/latest/download/codifykit-sales.apk`.
+
 Then tag a release — the **Android APK** workflow builds, signs and publishes it:
 
 ```bash

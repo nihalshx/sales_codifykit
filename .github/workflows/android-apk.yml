@@ -9,6 +9,11 @@ name: Android APK
 #   (without the keystore secrets the APK is signed with a throwaway debug key — fine for testing only)
 #   Optional push: secret GOOGLE_SERVICES_JSON (the Firebase Android config file's contents)
 #   (the Expo project ID is in apps/mobile/app.config.ts)
+#   Publish to a separate public repository (so this one can be private):
+#     variable RELEASES_REPO (e.g. nihalshx/codifykit-sales-app) and secret RELEASES_TOKEN
+#     (fine-grained token, only that repository, Contents: read and write).
+#   Each release gets codifykit-sales-vX.Y.Z.apk and a stable codifykit-sales.apk, so
+#   https://github.com/<RELEASES_REPO>/releases/latest/download/codifykit-sales.apk is always the newest.
 
 on:
   workflow_dispatch:
@@ -25,6 +30,7 @@ jobs:
     env:
       EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
       EXPO_PUBLIC_EAS_PROJECT_ID: ${{ vars.EXPO_PUBLIC_EAS_PROJECT_ID }}
+      EXPO_PUBLIC_RELEASES_REPO: ${{ vars.RELEASES_REPO }}
       EXPO_NO_TELEMETRY: '1'
     steps:
       - uses: actions/checkout@v4
@@ -69,6 +75,7 @@ jobs:
       - name: Name the APK
         run: |
           cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk codifykit-sales-${GITHUB_REF_NAME//\//-}.apk
+          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk codifykit-sales.apk
       - uses: actions/upload-artifact@v4
         with:
           name: codifykit-sales-apk
@@ -76,7 +83,10 @@ jobs:
       - name: Publish on GitHub Releases
         if: startsWith(github.ref, 'refs/tags/v')
         env:
-          GH_TOKEN: ${{ github.token }}
+          # a separate public repository when RELEASES_REPO is set, otherwise this one
+          GH_TOKEN: ${{ vars.RELEASES_REPO && secrets.RELEASES_TOKEN || github.token }}
+          TARGET: ${{ vars.RELEASES_REPO || github.repository }}
         run: |
-          gh release create "$GITHUB_REF_NAME" codifykit-sales-*.apk \
-            --title "Codifykit Sales $GITHUB_REF_NAME" --notes "Android app. Install guide - docs/INSTALL.md"
+          gh release create "$GITHUB_REF_NAME" codifykit-sales-v*.apk codifykit-sales.apk \
+            --repo "$TARGET" --title "Codifykit Sales $GITHUB_REF_NAME" \
+            --notes "Android app for the Codifykit sales team. Install: download codifykit-sales.apk on the phone and open it."
