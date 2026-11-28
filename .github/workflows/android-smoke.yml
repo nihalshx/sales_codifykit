@@ -69,15 +69,23 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
-          disable-animations: true
+          # animations ON, like a real phone: the 3D splash must run and finish
+          disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             adb install -r apps/mobile/android/app/build/outputs/apk/release/app-release.apk
             adb logcat -c
             adb shell monkey -p com.codifykit.sales -c android.intent.category.LAUNCHER 1
-            sleep 45
+            sleep 2
+            adb exec-out screencap -p > screen-02s.png
+            sleep 4
+            adb exec-out screencap -p > screen-06s.png
+            sleep 9
+            adb exec-out screencap -p > screen-15s.png
+            sleep 30
             adb logcat -d -v time > logcat.txt
             adb exec-out screencap -p > screen.png
+            adb shell dumpsys gfxinfo com.codifykit.sales | grep -E "Total frames|Janky|percentile" > gfx.txt || true
             (adb shell pidof com.codifykit.sales && echo "APP IS RUNNING") || echo "APP IS NOT RUNNING"
       - name: Crash report
         if: always()
@@ -87,11 +95,16 @@ jobs:
           grep -nE "FATAL EXCEPTION|AndroidRuntime|ReactNativeJS|E/ReactNative|Fatal signal|SoLoader|UnsatisfiedLinkError|ClassNotFound|NoSuchMethod|Invariant|TypeError|ReferenceError|Error:" logcat.txt | head -150 || true
           echo "=== app lines ==="
           grep -n "codifykit" logcat.txt | tail -60 || true
+          echo "=== JS log ==="
+          grep -n "ReactNativeJS" logcat.txt | tail -40 || true
+          echo "=== frame stats ==="
+          cat gfx.txt 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: android-smoke
           path: |
             logcat.txt
-            screen.png
+            gfx.txt
+            screen*.png
           if-no-files-found: ignore
