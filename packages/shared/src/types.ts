@@ -312,3 +312,17 @@ export interface ImportChunkResponse {
   duplicates: number;
   assigned: Record<string, number>;
 }
+
+/** A diagnostic from the phone app (crash, slow start). Device model and OS only — no personal data. */
+export interface AppLogEntry {
+  kind: 'js_error' | 'startup' | 'splash_timeout';
+  message: string;
+  stack?: string;
+  fatal?: boolean;
+  appVersion: string;
+  platform: 'android' | 'ios' | 'web';
+  os?: string;
+  device?: string;
+  /** milliseconds since the app's JavaScript started */
+  ms?: number;
+}

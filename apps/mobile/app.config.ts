@@ -12,14 +12,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: 'Codifykit Sales',
   slug: 'codifykit-sales',
   scheme: 'codifykitsales',
-  version: '1.0.2',
+  version: '1.0.3',
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'light',
   backgroundColor: '#F4F4F2',
   android: {
     package: 'com.codifykit.sales',
-    versionCode: 3,
+    versionCode: 4,
     ...(firebaseConfig ? { googleServicesFile: firebaseConfig } : {}),
     // white mark on the brand blue (scripts/make-icons.cjs); monochrome = Android 13+ themed icons
     adaptiveIcon: {

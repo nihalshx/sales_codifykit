@@ -1,5 +1,8 @@
 import { Hono } from 'hono';
+import { appLogSchema } from '@ck/shared';
 import type { AppEnv } from '../env';
+import { body, clientIp } from '../lib/http';
+import { rateLimit } from '../lib/ratelimit';
 
 const appRoutes = new Hono<AppEnv>();
 
@@ -25,6 +28,18 @@ appRoutes.get('/version', async (c) => {
     }),
   );
   return c.json(body);
+});
+
+/**
+ * Crash and slow-start reports from the phone app, so problems on real phones are visible without a
+ * cable. Public (a crash can happen before sign-in), rate-limited per IP, written only to the Worker
+ * log (Cloudflare → Workers → codifykit-sales-api → Logs). Nothing is stored in the database.
+ */
+appRoutes.post('/log', async (c) => {
+  await rateLimit(c.env.DB, `applog:${clientIp(c)}`, 20, 10 * 60);
+  const entry = await body(c, appLogSchema);
+  console.warn(JSON.stringify({ event: 'app_log', ...entry }));
+  return c.body(null, 204);
 });
 
 const APK = 'codifykit-sales.apk';

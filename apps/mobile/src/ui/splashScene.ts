@@ -24,12 +24,11 @@ const CX = 233;
 const CY = 234;
 const U = 329.04;
 
-function ring(): number[][] {
+function ring(n = 64): number[][] {
   // "C": outer arc r 144.84 around (254.0, 220.9), inner arc r 94.93, 180° each
   const ox = 254.0;
   const oy = 220.9;
   const pts: number[][] = [];
-  const n = 64;
   for (let i = 0; i <= n; i++) {
     const a = ((-44.4 - (180 * i) / n) * Math.PI) / 180;
     pts.push([ox + 144.84 * Math.cos(a), oy + 144.84 * Math.sin(a)]);
@@ -51,7 +50,7 @@ const CHEVRON = [
 ];
 
 /** Polygons centred on the mark's centre, 1 unit = the mark's width. Counter-clockwise on screen. */
-function polys(): number[][][] {
+function polys(n = 64): number[][][] {
   const norm = (p: number[]) => [(p[0]! - CX) / U, (p[1]! - CY) / U];
   const ccw = (pts: number[][]) => {
     let a = 0;
@@ -62,10 +61,12 @@ function polys(): number[][][] {
     }
     return a < 0 ? pts : [...pts].reverse(); // y points down: negative area = counter-clockwise on screen
   };
-  return [ccw(ring().map(norm)), ccw(CHEVRON.map(norm))];
+  return [ccw(ring(n).map(norm)), ccw(CHEVRON.map(norm))];
 }
 
 export const MARK_POLYS = polys();
+/** Fewer arc segments for phones: ~half the faces per frame; smooth shading hides the difference. */
+export const MARK_POLYS_LITE = polys(28);
 
 // ---- timeline -------------------------------------------------------------------------------
 
@@ -166,8 +167,9 @@ export interface Face {
  * Projects the solid for time t into px around (cx, cy). Back faces are culled and the rest are
  * sorted far-to-near (painter's algorithm); lit sides are white, everything else ink.
  */
-export function facesAt(t: number, cx: number, cy: number, size = SPLASH.size): Face[] {
+export function facesAt(t: number, cx: number, cy: number, size = SPLASH.size, lite = false): Face[] {
   'worklet';
+  const POLYS = lite ? MARK_POLYS_LITE : MARK_POLYS;
   const s = keyAt(t, 1) * size;
   const rx = (keyAt(t, 2) * Math.PI) / 180;
   const ry = (keyAt(t, 3) * Math.PI) / 180;
@@ -222,8 +224,8 @@ export function facesAt(t: number, cx: number, cy: number, size = SPLASH.size): 
   const faces: Array<Face & { z: number }> = [];
   const nFront = rotN(0, 0, 1);
   const nBack = [-nFront[0]!, -nFront[1]!, -nFront[2]!];
-  for (let pi = 0; pi < MARK_POLYS.length; pi++) {
-    const poly = MARK_POLYS[pi]!;
+  for (let pi = 0; pi < POLYS.length; pi++) {
+    const poly = POLYS[pi]!;
     const n = poly.length;
     const front: number[][] = [];
     const back: number[][] = [];

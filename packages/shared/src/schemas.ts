@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import { FOLLOW_UP_KINDS, LEAD_STATUSES, NOT_INTERESTED_REASONS, OUTCOMES } from './status';
 import { passwordProblem } from './rules';
+import type { AppLogEntry } from './types';
 
 const trimmed = (min: number, max: number) => z.string().trim().min(min).max(max);
 const isoDate = z.string().refine((s) => !Number.isNaN(Date.parse(s)), 'Invalid date');
@@ -288,3 +289,16 @@ export const leadListQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(200).default(50),
   sort: z.enum(['score', 'recent', 'name']).default('score'),
 });
+
+/** POST /api/app/log — diagnostics from the phone app; size-capped, no personal data. */
+export const appLogSchema = z.object({
+  kind: z.enum(['js_error', 'startup', 'splash_timeout']),
+  message: z.string().max(500),
+  stack: z.string().max(4000).optional(),
+  fatal: z.boolean().optional(),
+  appVersion: z.string().max(20),
+  platform: z.enum(['android', 'ios', 'web']),
+  os: z.string().max(40).optional(),
+  device: z.string().max(80).optional(),
+  ms: z.number().int().min(0).max(3_600_000).optional(),
+}) satisfies z.ZodType<AppLogEntry>;

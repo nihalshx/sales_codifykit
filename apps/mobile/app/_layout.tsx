@@ -22,6 +22,7 @@ import { listenForTaps, setupNotifications } from '../src/notifications';
 import { syncCallLog } from '../src/calllog';
 import { Splash } from '../src/ui/Splash';
 import { ToastProvider } from '../src/ui/Toast';
+import { reportFirstStart } from '../src/report';
 
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -63,7 +64,10 @@ export default function RootLayout() {
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync().catch(() => {});
   }, [ready]);
-  const done = useCallback(() => setIntro(false), []);
+  const done = useCallback(() => {
+    setIntro(false);
+    void reportFirstStart();
+  }, []);
   if (!ready) return null;
 
   return (
