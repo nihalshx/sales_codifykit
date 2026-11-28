@@ -2,7 +2,7 @@
 
 | Item | Status | Where |
 | --- | --- | --- |
-| Cloudflare Access on the admin site (only `/m` and `/api` bypass) | Set up in the dashboard | `docs/DEPLOY.md` step 5 |
+| Cloudflare Access on the admin site, preview URLs included (email code; only `/m`, `/api`, Turnstile and `sw.js` bypass) | Done (live) | `docs/DEPLOY.md` step 5 |
 | Turnstile on both login forms, verified on the server (fails closed in production) | Done | `apps/api/src/lib/turnstile.ts`, website login, app login (WebView on Android) |
 | PBKDF2-SHA256, 100,000 iterations, 16-byte salt | Done | `apps/api/src/lib/crypto.ts` |
 | Lock after 5 wrong passwords (or 2FA codes) for 15 min; rate limits per IP and per username | Done | `routes/auth.ts`, `lib/ratelimit.ts` |

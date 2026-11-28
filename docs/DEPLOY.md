@@ -95,8 +95,9 @@ codifykit-sales → Settings → Bindings**, check the **API** service binding p
 Zero Trust → Access → Applications → **Add a self-hosted application**:
 
 1. Application domain: `codifykit-sales.pages.dev` — policy **Allow**, emails of the admin and heads.
-2. Add a second application for the same domain with paths `/m` and `/api` (and `/turnstile.html`,
-   `/turnstile.js`, `/turnstile.css`, `/sw.js`) — policy **Bypass**, Everyone. Executives' apps
+2. Add a second application for the same domain with paths `/m` and `/api` (and `/turnstile`,
+   `/turnstile.html`, `/turnstile.js`, `/turnstile.css`, `/sw.js` — Pages serves `/turnstile.html` at
+   `/turnstile`) — policy **Bypass**, Everyone. Executives' apps
    authenticate with their own tokens.
 
 ## 6. Android app (APK on GitHub Releases)
