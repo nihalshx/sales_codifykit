@@ -119,9 +119,9 @@ GitHub → repository **Settings → Secrets and variables → Actions**:
      whole contents as the secret `GOOGLE_SERVICES_JSON`.
   2. Firebase console → Project settings → Service accounts → **Generate new private key** (a JSON
      file — keep it private, never commit it).
-  3. expo.dev (free account) → create the project `codifykit-sales` → copy its **Project ID** into the
-     variable `EXPO_PUBLIC_EAS_PROJECT_ID` → Credentials → Android → `com.codifykit.sales` →
-     **FCM V1 service account key** → upload the JSON from step 2, then delete it from your computer.
+  3. expo.dev → the project `codifykit-sales` (its ID is already in `apps/mobile/app.config.ts`) →
+     Credentials → Android → `com.codifykit.sales` → **FCM V1 service account key** → upload the
+     JSON from step 2, then delete it from your computer.
 
 Then tag a release — the **Android APK** workflow builds, signs and publishes it:
 

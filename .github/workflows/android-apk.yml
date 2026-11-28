@@ -4,11 +4,11 @@ name: Android APK
 # (the app's "Update available" check reads the latest release).
 #
 # Repository settings → Secrets and variables → Actions:
-#   Variables: EXPO_PUBLIC_API_URL (e.g. https://codifykit-sales.pages.dev), optional EXPO_PUBLIC_EAS_PROJECT_ID
+#   Variables: EXPO_PUBLIC_API_URL (e.g. https://codifykit-sales.pages.dev)
 #   Secrets:   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
 #   (without the keystore secrets the APK is signed with a throwaway debug key — fine for testing only)
 #   Optional push: secret GOOGLE_SERVICES_JSON (the Firebase Android config file's contents)
-#   plus variable EXPO_PUBLIC_EAS_PROJECT_ID
+#   (the Expo project ID is in apps/mobile/app.config.ts)
 
 on:
   workflow_dispatch:

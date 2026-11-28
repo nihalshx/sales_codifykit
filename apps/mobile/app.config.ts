@@ -2,9 +2,10 @@ import { existsSync } from 'node:fs';
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 // EXPO_PUBLIC_API_URL: the website origin that serves /api, e.g. https://codifykit-sales.pages.dev
-// EXPO_PUBLIC_EAS_PROJECT_ID: optional, needed for Expo push notifications on Android
+// EXPO_PUBLIC_EAS_PROJECT_ID: overrides the Expo project used for Android push (default: codifykit-sales)
 // google-services.json: the Firebase Android config (project codifykit-sales). Not committed — the
 // APK workflow writes it from the GOOGLE_SERVICES_JSON secret. Push needs it; everything else works without.
+const EXPO_PROJECT_ID = 'b9ee318d-8951-46b7-af95-0055de16cd22';
 const firebaseConfig = existsSync('google-services.json') ? './google-services.json' : undefined;
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
@@ -56,9 +57,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ],
   extra: {
     apiUrl: process.env.EXPO_PUBLIC_API_URL ?? '',
-    eas: process.env.EXPO_PUBLIC_EAS_PROJECT_ID
-      ? { projectId: process.env.EXPO_PUBLIC_EAS_PROJECT_ID }
-      : undefined,
+    // Expo project codifykit-sales (not a secret): Android push goes through Expo's free push service
+    eas: { projectId: process.env.EXPO_PUBLIC_EAS_PROJECT_ID || EXPO_PROJECT_ID },
     githubRepo: 'nihalshx/sales_codifykit',
   },
 });
