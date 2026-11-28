@@ -12,14 +12,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: 'Codifykit Sales',
   slug: 'codifykit-sales',
   scheme: 'codifykitsales',
-  version: '1.0.1',
+  version: '1.0.2',
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'light',
   backgroundColor: '#F4F4F2',
   android: {
     package: 'com.codifykit.sales',
-    versionCode: 2,
+    versionCode: 3,
     ...(firebaseConfig ? { googleServicesFile: firebaseConfig } : {}),
     // white mark on the brand blue (scripts/make-icons.cjs); monochrome = Android 13+ themed icons
     adaptiveIcon: {
@@ -59,7 +59,23 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-font',
     ['expo-notifications', { color: '#2E3CFF' }],
     'expo-background-task',
-    ['expo-build-properties', { android: { usesCleartextTraffic: false } }],
+    [
+      'expo-build-properties',
+      {
+        android: {
+          usesCleartextTraffic: false,
+          // Code shrinking (R8) removed WorkManager's database constructor, which is only found by
+          // name at runtime, and the app closed on launch. Keep it off; the rules below protect
+          // that path if shrinking is ever turned back on.
+          enableMinifyInReleaseBuilds: false,
+          enableShrinkResourcesInReleaseBuilds: false,
+          extraProguardRules: [
+            '-keep class * extends androidx.room.RoomDatabase { <init>(); }',
+            '-keep class * extends androidx.work.ListenableWorker { <init>(...); }',
+          ].join('\n'),
+        },
+      },
+    ],
   ],
   extra: {
     apiUrl: process.env.EXPO_PUBLIC_API_URL ?? '',
