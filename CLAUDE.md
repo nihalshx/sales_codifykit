@@ -1,6 +1,6 @@
 # CLAUDE.md — Codifykit Sales Tracker
 
-Read this file first, then `docs/BUILD_PLAN.md`. Build one phase at a time, in order. Don't start a phase until the previous phase's acceptance checks pass.
+Read this file first, then **`docs/HANDOFF.md`** (what is live, how it is deployed, what changed and what is left — all phases are done), then `docs/BUILD_PLAN.md`. Build one phase at a time, in order. Don't start a phase until the previous phase's acceptance checks pass.
 
 ## What we are building
 An internal sales-calling tracker for the Codifykit agency:
